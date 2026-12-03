@@ -53,7 +53,7 @@ I_tilde = mt.composite(I=0.2, W=0.5)   # input for composite.* specifications
 
 ## Static API (GitHub Pages)
 
-The `docs/` folder is published at `https://OWNER.github.io/mttransfers/`:
+The `docs/` folder is published at `https://crauh8.github.io/mttransfers/`:
 
 * `api/v1/parameters.json`: every specification with γ, α, β₀, β₁, standard errors and source table
 * `api/v1/parameters.csv`: the same as a flat file
