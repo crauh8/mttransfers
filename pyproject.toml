@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mttransfers"
+version = "1.0.0"
+description = "Effective means-tested transfer functions for the U.S. (Guner, Rauh and Ventura, Review of Economic Dynamics)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Nezih Guner"}, {name = "Christopher Rauh"}, {name = "Gustavo Ventura"}]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+test = ["pytest", "httpx", "fastapi>=0.110"]
+
+[tool.setuptools]
+packages = ["mttransfers", "server"]
+
+[tool.setuptools.package-data]
+mttransfers = ["parameters.json"]

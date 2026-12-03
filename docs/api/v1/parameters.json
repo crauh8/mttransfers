@@ -1,0 +1,5041 @@
+{
+ "meta": {
+  "paper": "Guner, N., Rauh, C. and Ventura, G. Means-Tested Transfers in the U.S.: Facts and Parametric Estimates. Review of Economic Dynamics (in press).",
+  "functional_form": "T(I) = exp(alpha) * exp(beta0 * I) * I**beta1 for I > 0;  T(0) = gamma",
+  "income_definition": "I = pre-tax, pre-transfer household income divided by mean household income (households with heads aged 25-54, SIPP 2014 panel, 2013-2016).",
+  "composite_definition": "I_tilde = I**theta * W**(1 - theta), theta = 0.37, with I and W (net worth, W >= 0) both divided by mean household income. I_tilde = 0 if I = 0 or W = 0.",
+  "mean_household_income_2016_usd": 82060,
+  "theta": 0.37,
+  "dimensions": {
+   "input": [
+    "income",
+    "composite"
+   ],
+   "household": [
+    "all",
+    "married",
+    "single_men",
+    "single_women"
+   ],
+   "children": [
+    "any",
+    "0",
+    "1",
+    "2plus"
+   ],
+   "program": [
+    "wic",
+    "ssi",
+    "snap",
+    "tanf",
+    "housing",
+    "medicaid",
+    "nonmedical",
+    "total"
+   ],
+   "outcome": [
+    "amount",
+    "cond_amount",
+    "receipt_year",
+    "receipt_month"
+   ]
+  },
+  "labels": {
+   "household": {
+    "all": "All households",
+    "married": "Married",
+    "single_men": "Single men",
+    "single_women": "Single women"
+   },
+   "children": {
+    "any": "Any number of children",
+    "0": "No children",
+    "1": "One child",
+    "2plus": "Two or more children"
+   },
+   "program": {
+    "wic": "WIC",
+    "ssi": "SSI",
+    "snap": "SNAP",
+    "tanf": "TANF",
+    "housing": "Housing assistance",
+    "medicaid": "Medicaid",
+    "nonmedical": "Non-medical transfers",
+    "total": "All transfers (incl. Medicaid)"
+   },
+   "outcome": {
+    "amount": "Transfer amount, unconditional (share of mean HH income)",
+    "cond_amount": "Transfer amount conditional on receipt (share of mean HH income)",
+    "receipt_year": "Probability of receiving in any month of the year",
+    "receipt_month": "Share of months with receipt"
+   }
+  },
+  "notes": [
+   "Amounts are shares of mean household income; multiply by mean income for dollars. Receipt outcomes are probabilities.",
+   "Standard errors are NLS standard errors across income percentiles, as reported in the paper; gamma is the sample mean at zero income."
+  ],
+  "version": "1.0.0"
+ },
+ "specs": [
+  {
+   "id": "income.all.any.wic.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "wic",
+   "outcome": "amount",
+   "gamma": 0.001,
+   "alpha": -5.665,
+   "beta0": -2.356,
+   "beta1": 0.396,
+   "se": {
+    "alpha": 0.25,
+    "beta0": 0.467,
+    "beta1": 0.087
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "WIC | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.ssi.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "ssi",
+   "outcome": "amount",
+   "gamma": 0.037,
+   "alpha": -3.851,
+   "beta0": -3.632,
+   "beta1": 0.066,
+   "se": {
+    "alpha": 0.206,
+    "beta0": 0.563,
+    "beta1": 0.05
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "SSI | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.snap.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "snap",
+   "outcome": "amount",
+   "gamma": 0.024,
+   "alpha": -2.145,
+   "beta0": -5.84,
+   "beta1": 0.404,
+   "se": {
+    "alpha": 0.12,
+    "beta0": 0.288,
+    "beta1": 0.036
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "SNAP | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.tanf.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "tanf",
+   "outcome": "amount",
+   "gamma": 0.005,
+   "alpha": -3.98,
+   "beta0": -7.876,
+   "beta1": 0.506,
+   "se": {
+    "alpha": 0.626,
+    "beta0": 1.627,
+    "beta1": 0.183
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "TANF | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.housing.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "housing",
+   "outcome": "amount",
+   "gamma": 0.026,
+   "alpha": -2.498,
+   "beta0": -7.659,
+   "beta1": 0.36,
+   "se": {
+    "alpha": 0.203,
+    "beta0": 0.599,
+    "beta1": 0.055
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "Housing assistance | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.medicaid.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "medicaid",
+   "outcome": "amount",
+   "gamma": 0.167,
+   "alpha": -1.224,
+   "beta0": -2.915,
+   "beta1": 0.206,
+   "se": {
+    "alpha": 0.101,
+    "beta0": 0.227,
+    "beta1": 0.03
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "Medicaid | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.nonmedical.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.093,
+   "alpha": -1.634,
+   "beta0": -5.502,
+   "beta1": 0.283,
+   "se": {
+    "alpha": 0.113,
+    "beta0": 0.295,
+    "beta1": 0.031
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.total.amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.26,
+   "alpha": -0.783,
+   "beta0": -3.496,
+   "beta1": 0.219,
+   "se": {
+    "alpha": 0.094,
+    "beta0": 0.218,
+    "beta1": 0.027
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12A",
+    "files": [
+     "yearly_gamma_share_wave2014.tex",
+     "yearly_ricker_share_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.wic.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "wic",
+   "outcome": "cond_amount",
+   "gamma": 0.01,
+   "alpha": -4.567,
+   "beta0": -0.241,
+   "beta1": 0.043,
+   "se": {
+    "alpha": 0.067,
+    "beta0": 0.138,
+    "beta1": 0.019
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "WIC | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.ssi.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "ssi",
+   "outcome": "cond_amount",
+   "gamma": 0.114,
+   "alpha": -2.234,
+   "beta0": -0.078,
+   "beta1": 0.0,
+   "se": {
+    "alpha": 0.199,
+    "beta0": 0.422,
+    "beta1": 0.055
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "SSI | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.snap.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "snap",
+   "outcome": "cond_amount",
+   "gamma": 0.038,
+   "alpha": -2.715,
+   "beta0": -0.92,
+   "beta1": 0.084,
+   "se": {
+    "alpha": 0.058,
+    "beta0": 0.122,
+    "beta1": 0.017
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "SNAP | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.tanf.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "tanf",
+   "outcome": "cond_amount",
+   "gamma": 0.073,
+   "alpha": -2.743,
+   "beta0": -0.359,
+   "beta1": 0.02,
+   "se": {
+    "alpha": 0.446,
+    "beta0": 0.951,
+    "beta1": 0.124
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "TANF | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.housing.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "housing",
+   "outcome": "cond_amount",
+   "gamma": 0.105,
+   "alpha": -2.154,
+   "beta0": -0.37,
+   "beta1": 0.022,
+   "se": {
+    "alpha": 0.214,
+    "beta0": 0.457,
+    "beta1": 0.06
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "Housing assistance | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.medicaid.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "medicaid",
+   "outcome": "cond_amount",
+   "gamma": 0.24,
+   "alpha": -1.553,
+   "beta0": -0.236,
+   "beta1": -0.004,
+   "se": {
+    "alpha": 0.044,
+    "beta0": 0.095,
+    "beta1": 0.012
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "Medicaid | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.nonmedical.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.127,
+   "alpha": -2.037,
+   "beta0": -1.866,
+   "beta1": 0.039,
+   "se": {
+    "alpha": 0.081,
+    "beta0": 0.193,
+    "beta1": 0.021
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.total.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.325,
+   "alpha": -1.131,
+   "beta0": -1.0,
+   "beta1": 0.039,
+   "se": {
+    "alpha": 0.047,
+    "beta0": 0.103,
+    "beta1": 0.013
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "12B",
+    "files": [
+     "yearly_gamma_avg_wave2014.tex",
+     "yearly_ricker_avg_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.wic.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "wic",
+   "outcome": "receipt_year",
+   "gamma": 0.096,
+   "alpha": -0.833,
+   "beta0": -2.265,
+   "beta1": 0.369,
+   "se": {
+    "alpha": 0.188,
+    "beta0": 0.356,
+    "beta1": 0.065
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "WIC | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.ssi.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "ssi",
+   "outcome": "receipt_year",
+   "gamma": 0.34,
+   "alpha": -1.601,
+   "beta0": -3.306,
+   "beta1": 0.055,
+   "se": {
+    "alpha": 0.157,
+    "beta0": 0.42,
+    "beta1": 0.038
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "SSI | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.snap.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "snap",
+   "outcome": "receipt_year",
+   "gamma": 0.666,
+   "alpha": 0.601,
+   "beta0": -4.488,
+   "beta1": 0.304,
+   "se": {
+    "alpha": 0.102,
+    "beta0": 0.239,
+    "beta1": 0.03
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "SNAP | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.tanf.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "tanf",
+   "outcome": "receipt_year",
+   "gamma": 0.11,
+   "alpha": -1.037,
+   "beta0": -6.598,
+   "beta1": 0.361,
+   "se": {
+    "alpha": 0.39,
+    "beta0": 1.042,
+    "beta1": 0.11
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "TANF | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.housing.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "housing",
+   "outcome": "receipt_year",
+   "gamma": 0.244,
+   "alpha": -0.539,
+   "beta0": -6.684,
+   "beta1": 0.299,
+   "se": {
+    "alpha": 0.165,
+    "beta0": 0.474,
+    "beta1": 0.044
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "Housing assistance | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.medicaid.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "medicaid",
+   "outcome": "receipt_year",
+   "gamma": 0.717,
+   "alpha": 0.371,
+   "beta0": -2.586,
+   "beta1": 0.212,
+   "se": {
+    "alpha": 0.098,
+    "beta0": 0.213,
+    "beta1": 0.029
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "Medicaid | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.nonmedical.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.751,
+   "alpha": 0.466,
+   "beta0": -3.44,
+   "beta1": 0.246,
+   "se": {
+    "alpha": 0.071,
+    "beta0": 0.162,
+    "beta1": 0.021
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.total.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.816,
+   "alpha": 0.357,
+   "beta0": -2.331,
+   "beta1": 0.173,
+   "se": {
+    "alpha": 0.076,
+    "beta0": 0.166,
+    "beta1": 0.022
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15A",
+    "files": [
+     "yearly_gamma_receive_wave2014.tex",
+     "yearly_ricker_receive_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.wic.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "wic",
+   "outcome": "receipt_month",
+   "gamma": 0.087,
+   "alpha": -1.029,
+   "beta0": -2.224,
+   "beta1": 0.379,
+   "se": {
+    "alpha": 0.218,
+    "beta0": 0.409,
+    "beta1": 0.076
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "WIC | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.ssi.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "ssi",
+   "outcome": "receipt_month",
+   "gamma": 0.327,
+   "alpha": -1.693,
+   "beta0": -3.318,
+   "beta1": 0.051,
+   "se": {
+    "alpha": 0.158,
+    "beta0": 0.426,
+    "beta1": 0.038
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "SSI | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.snap.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "snap",
+   "outcome": "receipt_month",
+   "gamma": 0.63,
+   "alpha": 0.546,
+   "beta0": -4.857,
+   "beta1": 0.314,
+   "se": {
+    "alpha": 0.12,
+    "beta0": 0.289,
+    "beta1": 0.035
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "SNAP | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.tanf.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "tanf",
+   "outcome": "receipt_month",
+   "gamma": 0.064,
+   "alpha": -1.684,
+   "beta0": -6.054,
+   "beta1": 0.374,
+   "se": {
+    "alpha": 0.611,
+    "beta0": 1.538,
+    "beta1": 0.177
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "TANF | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.housing.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "housing",
+   "outcome": "receipt_month",
+   "gamma": 0.244,
+   "alpha": -0.544,
+   "beta0": -6.677,
+   "beta1": 0.298,
+   "se": {
+    "alpha": 0.165,
+    "beta0": 0.474,
+    "beta1": 0.044
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "Housing assistance | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.medicaid.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "medicaid",
+   "outcome": "receipt_month",
+   "gamma": 0.698,
+   "alpha": 0.355,
+   "beta0": -2.718,
+   "beta1": 0.219,
+   "se": {
+    "alpha": 0.102,
+    "beta0": 0.223,
+    "beta1": 0.031
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "Medicaid | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.nonmedical.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.728,
+   "alpha": 0.392,
+   "beta0": -3.592,
+   "beta1": 0.244,
+   "se": {
+    "alpha": 0.083,
+    "beta0": 0.189,
+    "beta1": 0.024
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.all.any.total.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.801,
+   "alpha": 0.364,
+   "beta0": -2.519,
+   "beta1": 0.186,
+   "se": {
+    "alpha": 0.08,
+    "beta0": 0.177,
+    "beta1": 0.024
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C15B",
+    "files": [
+     "yearly_gamma_receive_m_wave2014.tex",
+     "yearly_ricker_receive_m_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | All households, any number of children"
+  },
+  {
+   "id": "income.married.any.nonmedical.amount",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.071,
+   "alpha": -1.812,
+   "beta0": -4.259,
+   "beta1": 0.351,
+   "se": {
+    "alpha": 0.242,
+    "beta0": 0.536,
+    "beta1": 0.075
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.total.amount",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.27,
+   "alpha": -0.949,
+   "beta0": -2.241,
+   "beta1": 0.186,
+   "se": {
+    "alpha": 0.175,
+    "beta0": 0.378,
+    "beta1": 0.052
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.nonmedical.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.655,
+   "alpha": 0.305,
+   "beta0": -2.289,
+   "beta1": 0.272,
+   "se": {
+    "alpha": 0.122,
+    "beta0": 0.247,
+    "beta1": 0.039
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.total.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.777,
+   "alpha": 0.148,
+   "beta0": -1.232,
+   "beta1": 0.14,
+   "se": {
+    "alpha": 0.104,
+    "beta0": 0.214,
+    "beta1": 0.031
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.nonmedical.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.633,
+   "alpha": 0.081,
+   "beta0": -2.136,
+   "beta1": 0.227,
+   "se": {
+    "alpha": 0.124,
+    "beta0": 0.257,
+    "beta1": 0.039
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.total.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.759,
+   "alpha": 0.131,
+   "beta0": -1.351,
+   "beta1": 0.142,
+   "se": {
+    "alpha": 0.123,
+    "beta0": 0.257,
+    "beta1": 0.037
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.nonmedical.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.113,
+   "alpha": -1.809,
+   "beta0": -2.29,
+   "beta1": 0.152,
+   "se": {
+    "alpha": 0.156,
+    "beta0": 0.349,
+    "beta1": 0.045
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Married, any number of children"
+  },
+  {
+   "id": "income.married.any.total.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "any",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.356,
+   "alpha": -1.01,
+   "beta0": -1.028,
+   "beta1": 0.067,
+   "se": {
+    "alpha": 0.084,
+    "beta0": 0.182,
+    "beta1": 0.024
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_married_wave2014.tex",
+     "yearly_ricker_marital0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Married, any number of children"
+  },
+  {
+   "id": "income.single_men.any.nonmedical.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.06,
+   "alpha": -2.6,
+   "beta0": -4.937,
+   "beta1": 0.21,
+   "se": {
+    "alpha": 0.263,
+    "beta0": 0.705,
+    "beta1": 0.07
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.total.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.179,
+   "alpha": -1.592,
+   "beta0": -3.462,
+   "beta1": 0.154,
+   "se": {
+    "alpha": 0.207,
+    "beta0": 0.51,
+    "beta1": 0.056
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.661,
+   "alpha": 0.004,
+   "beta0": -3.866,
+   "beta1": 0.187,
+   "se": {
+    "alpha": 0.227,
+    "beta0": 0.562,
+    "beta1": 0.062
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.total.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.739,
+   "alpha": 0.126,
+   "beta0": -3.153,
+   "beta1": 0.153,
+   "se": {
+    "alpha": 0.192,
+    "beta0": 0.462,
+    "beta1": 0.053
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.637,
+   "alpha": -0.159,
+   "beta0": -3.861,
+   "beta1": 0.173,
+   "se": {
+    "alpha": 0.246,
+    "beta0": 0.618,
+    "beta1": 0.067
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.total.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.72,
+   "alpha": 0.055,
+   "beta0": -3.288,
+   "beta1": 0.156,
+   "se": {
+    "alpha": 0.196,
+    "beta0": 0.474,
+    "beta1": 0.054
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.094,
+   "alpha": -2.165,
+   "beta0": -1.855,
+   "beta1": 0.091,
+   "se": {
+    "alpha": 0.26,
+    "beta0": 0.59,
+    "beta1": 0.072
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single men, any number of children"
+  },
+  {
+   "id": "income.single_men.any.total.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "any",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.248,
+   "alpha": -1.527,
+   "beta0": -0.481,
+   "beta1": 0.023,
+   "se": {
+    "alpha": 0.154,
+    "beta0": 0.331,
+    "beta1": 0.043
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_men_wave2014.tex",
+     "yearly_ricker_marital1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single men, any number of children"
+  },
+  {
+   "id": "income.single_women.any.nonmedical.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.12,
+   "alpha": -1.307,
+   "beta0": -6.078,
+   "beta1": 0.271,
+   "se": {
+    "alpha": 0.142,
+    "beta0": 0.398,
+    "beta1": 0.038
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.total.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.313,
+   "alpha": -0.403,
+   "beta0": -4.477,
+   "beta1": 0.247,
+   "se": {
+    "alpha": 0.098,
+    "beta0": 0.243,
+    "beta1": 0.028
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.836,
+   "alpha": 0.788,
+   "beta0": -4.127,
+   "beta1": 0.274,
+   "se": {
+    "alpha": 0.112,
+    "beta0": 0.262,
+    "beta1": 0.033
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.total.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.879,
+   "alpha": 0.618,
+   "beta0": -2.879,
+   "beta1": 0.206,
+   "se": {
+    "alpha": 0.09,
+    "beta0": 0.201,
+    "beta1": 0.026
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.815,
+   "alpha": 0.798,
+   "beta0": -4.467,
+   "beta1": 0.289,
+   "se": {
+    "alpha": 0.131,
+    "beta0": 0.311,
+    "beta1": 0.038
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.total.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.866,
+   "alpha": 0.663,
+   "beta0": -3.149,
+   "beta1": 0.226,
+   "se": {
+    "alpha": 0.098,
+    "beta0": 0.22,
+    "beta1": 0.029
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.148,
+   "alpha": -2.139,
+   "beta0": -1.433,
+   "beta1": -0.02,
+   "se": {
+    "alpha": 0.118,
+    "beta0": 0.285,
+    "beta1": 0.029
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single women, any number of children"
+  },
+  {
+   "id": "income.single_women.any.total.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "any",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.361,
+   "alpha": -1.063,
+   "beta0": -1.298,
+   "beta1": 0.026,
+   "se": {
+    "alpha": 0.07,
+    "beta0": 0.16,
+    "beta1": 0.018
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C10",
+    "files": [
+     "yearly_gamma_marital_single_women_wave2014.tex",
+     "yearly_ricker_marital2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single women, any number of children"
+  },
+  {
+   "id": "income.all.0.nonmedical.amount",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.054,
+   "alpha": -3.153,
+   "beta0": -4.955,
+   "beta1": 0.157,
+   "se": {
+    "alpha": 0.277,
+    "beta0": 0.797,
+    "beta1": 0.069
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | All households, no children"
+  },
+  {
+   "id": "income.all.0.total.amount",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.166,
+   "alpha": -1.593,
+   "beta0": -4.733,
+   "beta1": 0.208,
+   "se": {
+    "alpha": 0.26,
+    "beta0": 0.69,
+    "beta1": 0.069
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | All households, no children"
+  },
+  {
+   "id": "income.all.0.nonmedical.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.624,
+   "alpha": 0.071,
+   "beta0": -5.002,
+   "beta1": 0.239,
+   "se": {
+    "alpha": 0.218,
+    "beta0": 0.573,
+    "beta1": 0.059
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | All households, no children"
+  },
+  {
+   "id": "income.all.0.total.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.692,
+   "alpha": 0.305,
+   "beta0": -4.442,
+   "beta1": 0.214,
+   "se": {
+    "alpha": 0.212,
+    "beta0": 0.542,
+    "beta1": 0.058
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | All households, no children"
+  },
+  {
+   "id": "income.all.0.nonmedical.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.601,
+   "alpha": -0.097,
+   "beta0": -5.183,
+   "beta1": 0.22,
+   "se": {
+    "alpha": 0.247,
+    "beta0": 0.676,
+    "beta1": 0.065
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | All households, no children"
+  },
+  {
+   "id": "income.all.0.total.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.674,
+   "alpha": 0.34,
+   "beta0": -5.028,
+   "beta1": 0.239,
+   "se": {
+    "alpha": 0.212,
+    "beta0": 0.559,
+    "beta1": 0.058
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | All households, no children"
+  },
+  {
+   "id": "income.all.0.nonmedical.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.091,
+   "alpha": -2.668,
+   "beta0": -0.74,
+   "beta1": 0.021,
+   "se": {
+    "alpha": 0.315,
+    "beta0": 0.7,
+    "beta1": 0.084
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | All households, no children"
+  },
+  {
+   "id": "income.all.0.total.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "0",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.247,
+   "alpha": -1.675,
+   "beta0": -0.405,
+   "beta1": 0.025,
+   "se": {
+    "alpha": 0.217,
+    "beta0": 0.469,
+    "beta1": 0.06
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids0_wave2014.tex",
+     "yearly_ricker_family3_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | All households, no children"
+  },
+  {
+   "id": "income.all.1.nonmedical.amount",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.082,
+   "alpha": -2.237,
+   "beta0": -4.968,
+   "beta1": 0.17,
+   "se": {
+    "alpha": 0.223,
+    "beta0": 0.623,
+    "beta1": 0.057
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | All households, one child"
+  },
+  {
+   "id": "income.all.1.total.amount",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.236,
+   "alpha": -1.53,
+   "beta0": -2.493,
+   "beta1": 0.04,
+   "se": {
+    "alpha": 0.132,
+    "beta0": 0.329,
+    "beta1": 0.033
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | All households, one child"
+  },
+  {
+   "id": "income.all.1.nonmedical.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.773,
+   "alpha": 0.284,
+   "beta0": -3.041,
+   "beta1": 0.174,
+   "se": {
+    "alpha": 0.194,
+    "beta0": 0.452,
+    "beta1": 0.055
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | All households, one child"
+  },
+  {
+   "id": "income.all.1.total.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.841,
+   "alpha": 0.125,
+   "beta0": -1.681,
+   "beta1": 0.088,
+   "se": {
+    "alpha": 0.127,
+    "beta0": 0.283,
+    "beta1": 0.035
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | All households, one child"
+  },
+  {
+   "id": "income.all.1.nonmedical.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.74,
+   "alpha": 0.18,
+   "beta0": -3.165,
+   "beta1": 0.173,
+   "se": {
+    "alpha": 0.201,
+    "beta0": 0.474,
+    "beta1": 0.056
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | All households, one child"
+  },
+  {
+   "id": "income.all.1.total.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.817,
+   "alpha": 0.113,
+   "beta0": -1.833,
+   "beta1": 0.099,
+   "se": {
+    "alpha": 0.14,
+    "beta0": 0.315,
+    "beta1": 0.039
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | All households, one child"
+  },
+  {
+   "id": "income.all.1.nonmedical.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.11,
+   "alpha": -2.48,
+   "beta0": -1.538,
+   "beta1": -0.008,
+   "se": {
+    "alpha": 0.205,
+    "beta0": 0.489,
+    "beta1": 0.051
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | All households, one child"
+  },
+  {
+   "id": "income.all.1.total.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "1",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.289,
+   "alpha": -1.655,
+   "beta0": -0.559,
+   "beta1": -0.056,
+   "se": {
+    "alpha": 0.125,
+    "beta0": 0.284,
+    "beta1": 0.031
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids1_wave2014.tex",
+     "yearly_ricker_family3_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | All households, one child"
+  },
+  {
+   "id": "income.all.2plus.nonmedical.amount",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.126,
+   "alpha": -1.526,
+   "beta0": -4.738,
+   "beta1": 0.2,
+   "se": {
+    "alpha": 0.114,
+    "beta0": 0.299,
+    "beta1": 0.03
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.total.amount",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.341,
+   "alpha": -0.659,
+   "beta0": -2.747,
+   "beta1": 0.159,
+   "se": {
+    "alpha": 0.085,
+    "beta0": 0.194,
+    "beta1": 0.024
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.nonmedical.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.841,
+   "alpha": 0.473,
+   "beta0": -2.616,
+   "beta1": 0.199,
+   "se": {
+    "alpha": 0.066,
+    "beta0": 0.145,
+    "beta1": 0.02
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.total.receipt_year",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.903,
+   "alpha": 0.342,
+   "beta0": -1.526,
+   "beta1": 0.136,
+   "se": {
+    "alpha": 0.075,
+    "beta0": 0.159,
+    "beta1": 0.023
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.nonmedical.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.823,
+   "alpha": 0.425,
+   "beta0": -2.775,
+   "beta1": 0.197,
+   "se": {
+    "alpha": 0.075,
+    "beta0": 0.166,
+    "beta1": 0.022
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.total.receipt_month",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.893,
+   "alpha": 0.347,
+   "beta0": -1.654,
+   "beta1": 0.144,
+   "se": {
+    "alpha": 0.085,
+    "beta0": 0.181,
+    "beta1": 0.025
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.nonmedical.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.153,
+   "alpha": -1.967,
+   "beta0": -1.928,
+   "beta1": -0.002,
+   "se": {
+    "alpha": 0.103,
+    "beta0": 0.249,
+    "beta1": 0.026
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | All households, two or more children"
+  },
+  {
+   "id": "income.all.2plus.total.cond_amount",
+   "input": "income",
+   "household": "all",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.382,
+   "alpha": -0.991,
+   "beta0": -1.124,
+   "beta1": 0.02,
+   "se": {
+    "alpha": 0.046,
+    "beta0": 0.102,
+    "beta1": 0.012
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C11",
+    "files": [
+     "yearly_gamma_family3_kids2_wave2014.tex",
+     "yearly_ricker_family3_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | All households, two or more children"
+  },
+  {
+   "id": "income.married.0.nonmedical.amount",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.047,
+   "alpha": -2.034,
+   "beta0": -6.981,
+   "beta1": 0.436,
+   "se": {
+    "alpha": 0.805,
+    "beta0": 2.093,
+    "beta1": 0.232
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Married, no children"
+  },
+  {
+   "id": "income.married.0.total.amount",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.185,
+   "alpha": -0.593,
+   "beta0": -6.313,
+   "beta1": 0.356,
+   "se": {
+    "alpha": 0.476,
+    "beta0": 1.26,
+    "beta1": 0.133
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Married, no children"
+  },
+  {
+   "id": "income.married.0.nonmedical.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.527,
+   "alpha": 0.729,
+   "beta0": -5.863,
+   "beta1": 0.417,
+   "se": {
+    "alpha": 0.622,
+    "beta0": 1.497,
+    "beta1": 0.185
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Married, no children"
+  },
+  {
+   "id": "income.married.0.total.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.631,
+   "alpha": 0.419,
+   "beta0": -4.244,
+   "beta1": 0.199,
+   "se": {
+    "alpha": 0.403,
+    "beta0": 1.033,
+    "beta1": 0.108
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Married, no children"
+  },
+  {
+   "id": "income.married.0.nonmedical.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.51,
+   "alpha": 0.317,
+   "beta0": -5.85,
+   "beta1": 0.293,
+   "se": {
+    "alpha": 0.503,
+    "beta0": 1.362,
+    "beta1": 0.136
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Married, no children"
+  },
+  {
+   "id": "income.married.0.total.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.602,
+   "alpha": 0.612,
+   "beta0": -5.444,
+   "beta1": 0.234,
+   "se": {
+    "alpha": 0.402,
+    "beta0": 1.114,
+    "beta1": 0.105
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Married, no children"
+  },
+  {
+   "id": "income.married.0.nonmedical.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.093,
+   "alpha": -1.326,
+   "beta0": -3.085,
+   "beta1": 0.427,
+   "se": {
+    "alpha": 1.273,
+    "beta0": 2.466,
+    "beta1": 0.434
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Married, no children"
+  },
+  {
+   "id": "income.married.0.total.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "0",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.307,
+   "alpha": -0.39,
+   "beta0": -2.618,
+   "beta1": 0.336,
+   "se": {
+    "alpha": 0.741,
+    "beta0": 1.474,
+    "beta1": 0.244
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids0_wave2014.tex",
+     "yearly_ricker_family0_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Married, no children"
+  },
+  {
+   "id": "income.married.1.nonmedical.amount",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.076,
+   "alpha": -3.011,
+   "beta0": -2.759,
+   "beta1": 0.12,
+   "se": {
+    "alpha": 0.696,
+    "beta0": 1.62,
+    "beta1": 0.193
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Married, one child"
+  },
+  {
+   "id": "income.married.1.total.amount",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.268,
+   "alpha": -2.14,
+   "beta0": -0.608,
+   "beta1": -0.061,
+   "se": {
+    "alpha": 0.337,
+    "beta0": 0.75,
+    "beta1": 0.088
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Married, one child"
+  },
+  {
+   "id": "income.married.1.nonmedical.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.718,
+   "alpha": 0.224,
+   "beta0": -2.176,
+   "beta1": 0.341,
+   "se": {
+    "alpha": 0.57,
+    "beta0": 1.09,
+    "beta1": 0.193
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Married, one child"
+  },
+  {
+   "id": "income.married.1.total.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.822,
+   "alpha": -0.353,
+   "beta0": -0.316,
+   "beta1": 0.026,
+   "se": {
+    "alpha": 0.278,
+    "beta0": 0.573,
+    "beta1": 0.081
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Married, one child"
+  },
+  {
+   "id": "income.married.1.nonmedical.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.666,
+   "alpha": 0.293,
+   "beta0": -2.488,
+   "beta1": 0.433,
+   "se": {
+    "alpha": 0.64,
+    "beta0": 1.188,
+    "beta1": 0.225
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Married, one child"
+  },
+  {
+   "id": "income.married.1.total.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.791,
+   "alpha": -0.485,
+   "beta0": -0.246,
+   "beta1": 0.004,
+   "se": {
+    "alpha": 0.284,
+    "beta0": 0.59,
+    "beta1": 0.081
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Married, one child"
+  },
+  {
+   "id": "income.married.1.nonmedical.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.114,
+   "alpha": -2.31,
+   "beta0": -2.313,
+   "beta1": -0.012,
+   "se": {
+    "alpha": 0.514,
+    "beta0": 1.273,
+    "beta1": 0.129
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Married, one child"
+  },
+  {
+   "id": "income.married.1.total.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "1",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.339,
+   "alpha": -1.589,
+   "beta0": -0.454,
+   "beta1": -0.045,
+   "se": {
+    "alpha": 0.256,
+    "beta0": 0.558,
+    "beta1": 0.069
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids1_wave2014.tex",
+     "yearly_ricker_family0_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Married, one child"
+  },
+  {
+   "id": "income.married.2plus.nonmedical.amount",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.078,
+   "alpha": -1.878,
+   "beta0": -3.682,
+   "beta1": 0.278,
+   "se": {
+    "alpha": 0.253,
+    "beta0": 0.568,
+    "beta1": 0.076
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.total.amount",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.3,
+   "alpha": -0.885,
+   "beta0": -1.953,
+   "beta1": 0.16,
+   "se": {
+    "alpha": 0.164,
+    "beta0": 0.356,
+    "beta1": 0.048
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.nonmedical.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.678,
+   "alpha": 0.117,
+   "beta0": -1.637,
+   "beta1": 0.179,
+   "se": {
+    "alpha": 0.115,
+    "beta0": 0.239,
+    "beta1": 0.035
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.total.receipt_year",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.811,
+   "alpha": 0.162,
+   "beta0": -0.976,
+   "beta1": 0.128,
+   "se": {
+    "alpha": 0.091,
+    "beta0": 0.189,
+    "beta1": 0.028
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.nonmedical.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.664,
+   "alpha": -0.017,
+   "beta0": -1.619,
+   "beta1": 0.16,
+   "se": {
+    "alpha": 0.128,
+    "beta0": 0.271,
+    "beta1": 0.039
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.total.receipt_month",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.801,
+   "alpha": 0.165,
+   "beta0": -1.092,
+   "beta1": 0.136,
+   "se": {
+    "alpha": 0.114,
+    "beta0": 0.237,
+    "beta1": 0.034
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.nonmedical.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.117,
+   "alpha": -1.834,
+   "beta0": -2.166,
+   "beta1": 0.121,
+   "se": {
+    "alpha": 0.151,
+    "beta0": 0.347,
+    "beta1": 0.042
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Married, two or more children"
+  },
+  {
+   "id": "income.married.2plus.total.cond_amount",
+   "input": "income",
+   "household": "married",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.374,
+   "alpha": -0.984,
+   "beta0": -1.001,
+   "beta1": 0.043,
+   "se": {
+    "alpha": 0.093,
+    "beta0": 0.208,
+    "beta1": 0.025
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C12",
+    "files": [
+     "yearly_gamma_family0_kids2_wave2014.tex",
+     "yearly_ricker_family0_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Married, two or more children"
+  },
+  {
+   "id": "income.single_women.0.nonmedical.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.057,
+   "alpha": -2.623,
+   "beta0": -6.473,
+   "beta1": 0.253,
+   "se": {
+    "alpha": 0.559,
+    "beta0": 1.678,
+    "beta1": 0.144
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.total.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.177,
+   "alpha": -1.556,
+   "beta0": -5.376,
+   "beta1": 0.205,
+   "se": {
+    "alpha": 0.353,
+    "beta0": 1.009,
+    "beta1": 0.091
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.611,
+   "alpha": 0.281,
+   "beta0": -5.523,
+   "beta1": 0.273,
+   "se": {
+    "alpha": 0.374,
+    "beta0": 0.998,
+    "beta1": 0.103
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.total.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.683,
+   "alpha": 0.509,
+   "beta0": -4.978,
+   "beta1": 0.254,
+   "se": {
+    "alpha": 0.239,
+    "beta0": 0.62,
+    "beta1": 0.066
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.582,
+   "alpha": 0.225,
+   "beta0": -6.104,
+   "beta1": 0.277,
+   "se": {
+    "alpha": 0.403,
+    "beta0": 1.132,
+    "beta1": 0.108
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.total.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.66,
+   "alpha": 0.541,
+   "beta0": -5.575,
+   "beta1": 0.275,
+   "se": {
+    "alpha": 0.248,
+    "beta0": 0.664,
+    "beta1": 0.068
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.098,
+   "alpha": -2.606,
+   "beta0": -1.122,
+   "beta1": 0.02,
+   "se": {
+    "alpha": 0.433,
+    "beta0": 1.007,
+    "beta1": 0.11
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single women, no children"
+  },
+  {
+   "id": "income.single_women.0.total.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "0",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.268,
+   "alpha": -1.871,
+   "beta0": -0.343,
+   "beta1": -0.017,
+   "se": {
+    "alpha": 0.305,
+    "beta0": 0.686,
+    "beta1": 0.077
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids0_wave2014.tex",
+     "yearly_ricker_family2_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single women, no children"
+  },
+  {
+   "id": "income.single_women.1.nonmedical.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.092,
+   "alpha": -1.992,
+   "beta0": -5.777,
+   "beta1": 0.168,
+   "se": {
+    "alpha": 0.31,
+    "beta0": 0.958,
+    "beta1": 0.075
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.total.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.241,
+   "alpha": -1.127,
+   "beta0": -3.661,
+   "beta1": 0.106,
+   "se": {
+    "alpha": 0.171,
+    "beta0": 0.456,
+    "beta1": 0.043
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.829,
+   "alpha": 0.366,
+   "beta0": -3.355,
+   "beta1": 0.14,
+   "se": {
+    "alpha": 0.237,
+    "beta0": 0.592,
+    "beta1": 0.063
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.total.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.86,
+   "alpha": 0.323,
+   "beta0": -2.13,
+   "beta1": 0.119,
+   "se": {
+    "alpha": 0.164,
+    "beta0": 0.374,
+    "beta1": 0.045
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.808,
+   "alpha": 0.366,
+   "beta0": -3.725,
+   "beta1": 0.164,
+   "se": {
+    "alpha": 0.264,
+    "beta0": 0.668,
+    "beta1": 0.071
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.total.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.846,
+   "alpha": 0.402,
+   "beta0": -2.477,
+   "beta1": 0.155,
+   "se": {
+    "alpha": 0.18,
+    "beta0": 0.41,
+    "beta1": 0.051
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.113,
+   "alpha": -2.538,
+   "beta0": -1.401,
+   "beta1": -0.022,
+   "se": {
+    "alpha": 0.271,
+    "beta0": 0.661,
+    "beta1": 0.065
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single women, one child"
+  },
+  {
+   "id": "income.single_women.1.total.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "1",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.286,
+   "alpha": -1.586,
+   "beta0": -0.911,
+   "beta1": -0.051,
+   "se": {
+    "alpha": 0.151,
+    "beta0": 0.362,
+    "beta1": 0.036
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids1_wave2014.tex",
+     "yearly_ricker_family2_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single women, one child"
+  },
+  {
+   "id": "income.single_women.2plus.nonmedical.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.149,
+   "alpha": -1.454,
+   "beta0": -4.643,
+   "beta1": 0.153,
+   "se": {
+    "alpha": 0.122,
+    "beta0": 0.331,
+    "beta1": 0.032
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.total.amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.378,
+   "alpha": -0.487,
+   "beta0": -3.231,
+   "beta1": 0.16,
+   "se": {
+    "alpha": 0.09,
+    "beta0": 0.213,
+    "beta1": 0.025
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.914,
+   "alpha": 0.69,
+   "beta0": -3.1,
+   "beta1": 0.217,
+   "se": {
+    "alpha": 0.11,
+    "beta0": 0.245,
+    "beta1": 0.032
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.total.receipt_year",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.95,
+   "alpha": 0.479,
+   "beta0": -1.856,
+   "beta1": 0.148,
+   "se": {
+    "alpha": 0.089,
+    "beta0": 0.191,
+    "beta1": 0.026
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.895,
+   "alpha": 0.699,
+   "beta0": -3.386,
+   "beta1": 0.228,
+   "se": {
+    "alpha": 0.112,
+    "beta0": 0.255,
+    "beta1": 0.033
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.total.receipt_month",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.942,
+   "alpha": 0.491,
+   "beta0": -1.988,
+   "beta1": 0.156,
+   "se": {
+    "alpha": 0.091,
+    "beta0": 0.195,
+    "beta1": 0.027
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.167,
+   "alpha": -2.17,
+   "beta0": -1.181,
+   "beta1": -0.077,
+   "se": {
+    "alpha": 0.127,
+    "beta0": 0.303,
+    "beta1": 0.031
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single women, two or more children"
+  },
+  {
+   "id": "income.single_women.2plus.total.cond_amount",
+   "input": "income",
+   "household": "single_women",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.401,
+   "alpha": -0.984,
+   "beta0": -1.221,
+   "beta1": 0.003,
+   "se": {
+    "alpha": 0.073,
+    "beta0": 0.166,
+    "beta1": 0.019
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C13",
+    "files": [
+     "yearly_gamma_family2_kids2_wave2014.tex",
+     "yearly_ricker_family2_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single women, two or more children"
+  },
+  {
+   "id": "income.single_men.0.nonmedical.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.054,
+   "alpha": -3.61,
+   "beta0": -3.781,
+   "beta1": 0.057,
+   "se": {
+    "alpha": 0.4,
+    "beta0": 1.133,
+    "beta1": 0.095
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.total.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.159,
+   "alpha": -1.909,
+   "beta0": -3.996,
+   "beta1": 0.151,
+   "se": {
+    "alpha": 0.343,
+    "beta0": 0.898,
+    "beta1": 0.09
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.642,
+   "alpha": -0.257,
+   "beta0": -4.367,
+   "beta1": 0.159,
+   "se": {
+    "alpha": 0.275,
+    "beta0": 0.74,
+    "beta1": 0.071
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.total.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.704,
+   "alpha": 0.097,
+   "beta0": -4.096,
+   "beta1": 0.172,
+   "se": {
+    "alpha": 0.273,
+    "beta0": 0.707,
+    "beta1": 0.073
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.62,
+   "alpha": -0.396,
+   "beta0": -4.471,
+   "beta1": 0.159,
+   "se": {
+    "alpha": 0.342,
+    "beta0": 0.931,
+    "beta1": 0.088
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.total.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.689,
+   "alpha": 0.097,
+   "beta0": -4.551,
+   "beta1": 0.196,
+   "se": {
+    "alpha": 0.298,
+    "beta0": 0.785,
+    "beta1": 0.08
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.087,
+   "alpha": -2.727,
+   "beta0": -0.428,
+   "beta1": 0.002,
+   "se": {
+    "alpha": 0.437,
+    "beta0": 0.955,
+    "beta1": 0.117
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single men, no children"
+  },
+  {
+   "id": "income.single_men.0.total.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "0",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.23,
+   "alpha": -1.687,
+   "beta0": -0.275,
+   "beta1": 0.023,
+   "se": {
+    "alpha": 0.273,
+    "beta0": 0.58,
+    "beta1": 0.076
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids0_wave2014.tex",
+     "yearly_ricker_family1_kids0_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single men, no children"
+  },
+  {
+   "id": "income.single_men.1.nonmedical.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.068,
+   "alpha": -2.716,
+   "beta0": -3.948,
+   "beta1": 0.074,
+   "se": {
+    "alpha": 0.361,
+    "beta0": 1.016,
+    "beta1": 0.086
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.total.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.21,
+   "alpha": -1.882,
+   "beta0": -2.222,
+   "beta1": -0.033,
+   "se": {
+    "alpha": 0.322,
+    "beta0": 0.846,
+    "beta1": 0.074
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.706,
+   "alpha": 0.093,
+   "beta0": -3.201,
+   "beta1": 0.121,
+   "se": {
+    "alpha": 0.303,
+    "beta0": 0.761,
+    "beta1": 0.079
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.total.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.819,
+   "alpha": 0.021,
+   "beta0": -2.022,
+   "beta1": 0.052,
+   "se": {
+    "alpha": 0.271,
+    "beta0": 0.65,
+    "beta1": 0.07
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.664,
+   "alpha": -0.136,
+   "beta0": -3.12,
+   "beta1": 0.078,
+   "se": {
+    "alpha": 0.299,
+    "beta0": 0.774,
+    "beta1": 0.075
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.total.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.782,
+   "alpha": -0.06,
+   "beta0": -2.014,
+   "beta1": 0.04,
+   "se": {
+    "alpha": 0.288,
+    "beta0": 0.696,
+    "beta1": 0.073
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.102,
+   "alpha": -2.174,
+   "beta0": -1.976,
+   "beta1": 0.076,
+   "se": {
+    "alpha": 0.441,
+    "beta0": 1.03,
+    "beta1": 0.117
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single men, one child"
+  },
+  {
+   "id": "income.single_men.1.total.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "1",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.268,
+   "alpha": -1.748,
+   "beta0": -0.446,
+   "beta1": -0.057,
+   "se": {
+    "alpha": 0.223,
+    "beta0": 0.51,
+    "beta1": 0.055
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids1_wave2014.tex",
+     "yearly_ricker_family1_kids1_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single men, one child"
+  },
+  {
+   "id": "income.single_men.2plus.nonmedical.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.072,
+   "alpha": -0.922,
+   "beta0": -6.812,
+   "beta1": 0.557,
+   "se": {
+    "alpha": 0.792,
+    "beta0": 1.835,
+    "beta1": 0.245
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.total.amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.219,
+   "alpha": -0.94,
+   "beta0": -2.914,
+   "beta1": 0.227,
+   "se": {
+    "alpha": 0.423,
+    "beta0": 0.919,
+    "beta1": 0.127
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.nonmedical.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.689,
+   "alpha": 0.514,
+   "beta0": -3.342,
+   "beta1": 0.275,
+   "se": {
+    "alpha": 0.378,
+    "beta0": 0.819,
+    "beta1": 0.115
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.total.receipt_year",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.79,
+   "alpha": 0.336,
+   "beta0": -2.099,
+   "beta1": 0.178,
+   "se": {
+    "alpha": 0.285,
+    "beta0": 0.603,
+    "beta1": 0.086
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.nonmedical.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.671,
+   "alpha": 0.266,
+   "beta0": -3.047,
+   "beta1": 0.23,
+   "se": {
+    "alpha": 0.407,
+    "beta0": 0.89,
+    "beta1": 0.122
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.total.receipt_month",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.774,
+   "alpha": 0.215,
+   "beta0": -2.049,
+   "beta1": 0.165,
+   "se": {
+    "alpha": 0.318,
+    "beta0": 0.675,
+    "beta1": 0.095
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.nonmedical.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.107,
+   "alpha": -1.408,
+   "beta0": -3.439,
+   "beta1": 0.25,
+   "se": {
+    "alpha": 0.518,
+    "beta0": 1.153,
+    "beta1": 0.155
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | Single men, two or more children"
+  },
+  {
+   "id": "income.single_men.2plus.total.cond_amount",
+   "input": "income",
+   "household": "single_men",
+   "children": "2plus",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.283,
+   "alpha": -1.149,
+   "beta0": -0.938,
+   "beta1": 0.058,
+   "se": {
+    "alpha": 0.285,
+    "beta0": 0.601,
+    "beta1": 0.083
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": 0.5,
+    "note": "Fitted on income-percentile means with 0 < I <= 0.5."
+   },
+   "source": {
+    "table": "C14",
+    "files": [
+     "yearly_gamma_family1_kids2_wave2014.tex",
+     "yearly_ricker_family1_kids2_wave2014.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | Single men, two or more children"
+  },
+  {
+   "id": "composite.all.any.nonmedical.amount",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "amount",
+   "gamma": 0.103,
+   "alpha": -2.288,
+   "beta0": -4.355,
+   "beta1": 0.047,
+   "se": {
+    "alpha": 0.038,
+    "beta0": 0.111,
+    "beta1": 0.008
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount, unconditional (share of mean HH income) | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.total.amount",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "amount",
+   "gamma": 0.228,
+   "alpha": -1.536,
+   "beta0": -3.055,
+   "beta1": 0.037,
+   "se": {
+    "alpha": 0.033,
+    "beta0": 0.076,
+    "beta1": 0.008
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount, unconditional (share of mean HH income) | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.nonmedical.receipt_year",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_year",
+   "gamma": 0.748,
+   "alpha": 0.015,
+   "beta0": -2.829,
+   "beta1": 0.096,
+   "se": {
+    "alpha": 0.034,
+    "beta0": 0.07,
+    "beta1": 0.009
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Probability of receiving in any month of the year | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.total.receipt_year",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_year",
+   "gamma": 0.809,
+   "alpha": 0.05,
+   "beta0": -2.21,
+   "beta1": 0.083,
+   "se": {
+    "alpha": 0.025,
+    "beta0": 0.047,
+    "beta1": 0.007
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Probability of receiving in any month of the year | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.nonmedical.receipt_month",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "receipt_month",
+   "gamma": 0.706,
+   "alpha": -0.09,
+   "beta0": -3.117,
+   "beta1": 0.092,
+   "se": {
+    "alpha": 0.038,
+    "beta0": 0.083,
+    "beta1": 0.01
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Share of months with receipt | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.total.receipt_month",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "receipt_month",
+   "gamma": 0.766,
+   "alpha": -0.023,
+   "beta0": -2.455,
+   "beta1": 0.083,
+   "se": {
+    "alpha": 0.026,
+    "beta0": 0.051,
+    "beta1": 0.007
+   },
+   "units": "probability",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Share of months with receipt | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.nonmedical.cond_amount",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "nonmedical",
+   "outcome": "cond_amount",
+   "gamma": 0.146,
+   "alpha": -2.402,
+   "beta0": -0.696,
+   "beta1": -0.079,
+   "se": {
+    "alpha": 0.051,
+    "beta0": 0.086,
+    "beta1": 0.012
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "Non-medical transfers | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children | income-wealth composite (theta = 0.37)"
+  },
+  {
+   "id": "composite.all.any.total.cond_amount",
+   "input": "composite",
+   "household": "all",
+   "children": "any",
+   "program": "total",
+   "outcome": "cond_amount",
+   "gamma": 0.297,
+   "alpha": -1.646,
+   "beta0": -0.285,
+   "beta1": -0.068,
+   "se": {
+    "alpha": 0.039,
+    "beta0": 0.062,
+    "beta1": 0.01
+   },
+   "units": "share_of_mean_income",
+   "fit_window": {
+    "lower": 0.0,
+    "upper": null,
+    "note": "Fitted on composite percentiles 1-50."
+   },
+   "source": {
+    "table": "13",
+    "files": [
+     "yearly_gamma_income_wealth_composite_wave0.tex",
+     "yearly_ricker_income_wealth_composite_wave0.tex"
+    ]
+   },
+   "label": "All transfers (incl. Medicaid) | Transfer amount conditional on receipt (share of mean HH income) | All households, any number of children | income-wealth composite (theta = 0.37)"
+  }
+ ]
+}

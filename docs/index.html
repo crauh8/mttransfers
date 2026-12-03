@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Transfer Functions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics desk explaining one policy schedule
+   IDEA the benefit-schedule chart printed beside a tax story, made live
+   PICTURE large curve of T(I) with the zero-income jump, fit window and the reader's household marked
+   COLOUR pale pink ground, ink, teal curve, claret for the household marker and losses
+   TYPE Libre Franklin 800 display + Libre Franklin text
+   LAYOUT controls left, chart right with key figures under it; phone: title, chart, figures, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e7e2);--mute:light-dark(#6b605c,#b3a39d);--rule:light-dark(#e9c7bd,#3d2f29);--panel:light-dark(#fff3ef,#261d19);--teal:light-dark(#0d7680,#4fb6c0);--claret:light-dark(#990f3d,#ec6b93);--fit:light-dark(#f7d3c8,#2b211c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+h1,h2{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+h3{font-size:17px;margin:22px 0 8px}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:6px solid var(--ink)}
+.deck{max-width:68ch;margin:10px 0 0;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.tool{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-areas:"ctl fig" "ctl stats";gap:18px 28px;margin-top:22px}
+.ctl{grid-area:ctl;display:flex;flex-direction:column;gap:14px}
+.figbox{grid-area:fig}
+.stats{grid-area:stats;display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:2px solid var(--ink)}
+.stat{padding:10px 14px 4px 0}
+.stat b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:13px;color:var(--mute)}
+.stat .k{font-size:14px;color:var(--ink);font-weight:600}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+select,input[type=number],input[type=search]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--ink);border-radius:6px;background:var(--panel);color:var(--ink);min-height:44px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border:0;background:var(--panel);color:var(--ink);cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--claret);height:32px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.sm .fig{min-height:340px}
+svg text{font:13px "Libre Franklin",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.formula{font-size:14px;color:var(--mute);margin:6px 0 0}
+.formula code{color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.pen{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 12px;align-items:center;font-variant-numeric:tabular-nums}
+.pen .bar{height:18px;background:var(--claret);border-radius:2px}
+.pen .n{text-align:right;white-space:nowrap}
+.pen .h{font-size:13px;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.alt{background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--fit)}
+.scroll{overflow-x:auto}
+.se{color:var(--mute);font-size:12px}
+pre{overflow-x:auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:6px;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+code{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 8px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;padding:8px 12px;min-height:40px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.codebox{position:relative}
+.copy{position:absolute;top:8px;right:8px;font:inherit;font-size:13px;font-weight:600;padding:6px 10px;border-radius:4px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.ep td:first-child{white-space:normal}
+.ep td,.ep th{text-align:left;white-space:normal}
+.ep code{white-space:nowrap}
+footer{border-top:6px solid var(--ink)}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr);grid-template-areas:"fig" "stats" "ctl"}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.pen .bar{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>U.S. means-tested transfer functions</h1>
+<p class="deck">Explore and download the effective transfer functions estimated in Guner, Rauh and Ventura, <em>Means-Tested Transfers in the U.S.: Facts and Parametric Estimates</em> (Review of Economic Dynamics). There are 160 specifications by program, household type, number of children and outcome, plus an income–wealth version.</p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#explorer">Explorer</a><a href="#compare">Compare</a><a href="#api">API</a><a href="#parameters">All parameters</a><a href="#method">Method</a></nav>
+
+<main>
+<section class="band" id="explorer"><div class="wrap">
+<h2 id="headline">Transfers by household income</h2>
+<p class="formula" id="formula"></p>
+<div class="tool">
+ <div class="ctl">
+  <div><label>Income measure</label><div class="seg" id="inp"><button data-v="income" aria-pressed="true">Income</button><button data-v="composite" aria-pressed="false">Income + wealth</button></div></div>
+  <div><label for="out">Outcome</label><select id="out"></select></div>
+  <div><label for="prog">Program</label><select id="prog"></select></div>
+  <div class="row2"><div><label for="hh">Household</label><select id="hh"></select></div><div><label for="ch">Children</label><select id="ch"></select></div></div>
+  <div><label for="inc">Household income: <span id="incv"></span></label><input type="range" id="inc" min="0" max="82000" step="250"></div>
+  <div id="wbox" hidden><label for="wl">Net worth: <span id="wv"></span></label><input type="range" id="wl" min="0" max="300000" step="1000"></div>
+  <div><label for="mean">Mean household income ($)</label><input type="number" id="mean" min="1000" step="10"><span class="small">Default: $82,060, the 2016 mean in the paper. Change it to scale the curve to another economy or year.</span></div>
+ </div>
+ <div class="figbox"><div class="fig" id="mainfig"><svg id="main" role="img" aria-label="Transfer function chart"></svg></div>
+  <p class="small" id="figcap"></p></div>
+ <div class="stats" id="stats"></div>
+</div>
+</div></section>
+
+<section class="band alt" id="penalty-sec"><div class="wrap split">
+ <div><h2 id="penh">What a household loses as it starts to earn</h2>
+ <p class="deck" style="color:var(--ink)">These are the transfers given up when pre-transfer income rises from zero. Because the function jumps at I = 0, the average implicit tax rate on the first dollars can be far above 100%.</p>
+ <div class="pen" id="pen"></div></div>
+ <div><h3 style="margin-top:0">Selected specification</h3><div class="scroll"><table id="ptab"></table></div><p class="small" id="psrc"></p></div>
+</div></section>
+
+<section class="band" id="compare"><div class="wrap">
+<h2 id="cmph">Compare</h2>
+<div class="tabs" role="tablist" id="cmpmode"></div>
+<div class="sm"><div class="fig"><svg id="cmp" role="img" aria-label="Comparison chart"></svg></div></div>
+<p class="small">Click a line label to select that specification above. Shaded area: estimation window (0 &lt; I ≤ 0.5). The dot at I = 0 is γ.</p>
+</div></section>
+
+<section class="band alt" id="api"><div class="wrap">
+<h2>Use the functions in your own code</h2>
+<p class="deck" style="color:var(--ink)">There are three ways to get the functions. This site serves the parameters as static JSON and CSV. A small REST service (FastAPI, with a Dockerfile) evaluates them on request. A Python package also works offline. The examples below use the specification selected in the explorer: <code id="curid"></code>.</p>
+<h3>Static endpoints on this site</h3>
+<div class="scroll"><table class="ep"><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody id="static"></tbody></table></div>
+<p class="small">Paths are relative to this page.</p>
+<h3>REST service</h3>
+<div class="scroll"><table class="ep"><thead><tr><th>Request</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>GET /v1/specs?household=&amp;children=&amp;program=&amp;outcome=</code></td><td>Matching specifications with parameters</td></tr>
+<tr><td><code>GET /v1/specs/{id}</code></td><td>One specification</td></tr>
+<tr><td><code>GET /v1/evaluate?spec=&amp;income=&amp;units=dollars</code></td><td>T, dT/dI and dollar values at each income (repeat <code>income</code>; add <code>wealth</code> for composite specs)</td></tr>
+<tr><td><code>POST /v1/evaluate</code></td><td>Batch evaluation: <code>{"spec": id, "income": [I…]}</code></td></tr>
+<tr><td><code>GET /v1/grid?spec=&amp;lo=0&amp;hi=1&amp;n=101</code></td><td>T on a grid</td></tr>
+<tr><td><code>GET /v1/penalty?spec=&amp;d_income=5000</code></td><td>Transfers lost from $0 and the average implicit tax rate</td></tr>
+<tr><td><code>GET /docs</code></td><td>Interactive OpenAPI documentation</td></tr>
+</tbody></table></div>
+<p class="small">Run it with <code>pip install ".[server]" &amp;&amp; uvicorn server.app:app</code>, or <code>docker build -t mttransfers . &amp;&amp; docker run -p 8000:8000 mttransfers</code>. The container runs on Cloud Run, Render or Fly.io without changes.</p>
+<h3>Code</h3>
+<div class="tabs" role="tablist" id="langs"></div>
+<div class="codebox"><pre id="code"></pre><button class="copy" id="copy">Copy</button></div>
+</div></section>
+
+<section class="band" id="parameters"><div class="wrap">
+<h2>All 160 parameter sets</h2>
+<div class="row2" style="max-width:640px;margin:8px 0 12px"><div><label for="q">Filter</label><input type="search" id="q" placeholder="e.g. married total amount"></div><div><label for="qo">Outcome</label><select id="qo"></select></div></div>
+<div class="scroll"><table id="all"><thead><tr><th>Specification</th><th>γ</th><th>α</th><th>β₀</th><th>β₁</th><th>Table</th></tr></thead><tbody></tbody></table></div>
+<p class="small" id="count"></p>
+</div></section>
+
+<section class="band alt" id="method"><div class="wrap split">
+<div><h2>Method and caveats</h2>
+<p>Let I be pre-tax, pre-transfer household income divided by mean household income. Transfers T, also relative to mean income, follow</p>
+<pre>T(I) = exp(α) · exp(β₀ I) · I^β₁   if I &gt; 0
+T(0) = γ</pre>
+<p>α, β₀ and β₁ are estimated by non-linear least squares on income-percentile means of SIPP households with heads aged 25–54 (2014 panel, 2013–2016). γ is the mean among households with no income. The jump between γ and T just above zero is the implicit tax on the first dollar earned. When β₀ &lt; 0 &lt; β₁, transfers peak at I = −β₁/β₀.</p>
+<p>The income–wealth version replaces I with Ĩ = I<sup>0.37</sup> W<sup>0.63</sup>, where W is net worth relative to mean income. Ĩ is zero, and γ applies, when either income or wealth is zero.</p></div>
+<div><h3 style="margin-top:6px">Things to keep in mind</h3>
+<ul>
+<li>Income-based curves were fitted on 0 &lt; I ≤ 0.5. Values above that are extrapolations, shown with a dashed line.</li>
+<li>Amounts are yearly. Conditional amounts divide by the share of months with receipt.</li>
+<li>Standard errors are the NLS errors reported in the paper. There is no covariance matrix, so the charts show no confidence bands.</li>
+<li>In a model, use T(I)·Ī as the transfer, with I computed from the model's own mean income Ī (Section 6 of the paper).</li>
+</ul>
+<p class="small">The parameters are read directly from the estimation output of the replication package.</p></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap"><p class="small">Cite: Guner, N., C. Rauh and G. Ventura. "Means-Tested Transfers in the U.S.: Facts and Parametric Estimates." <em>Review of Economic Dynamics</em>, in press. Data version 1.0.0.</p></div></footer>
+
+<script id="data" type="application/json">{"meta":{"dimensions":{"input":["income","composite"],"household":["all","married","single_men","single_women"],"children":["any","0","1","2plus"],"program":["wic","ssi","snap","tanf","housing","medicaid","nonmedical","total"],"outcome":["amount","cond_amount","receipt_year","receipt_month"]},"labels":{"household":{"all":"All households","married":"Married","single_men":"Single men","single_women":"Single women"},"children":{"any":"Any number of children","0":"No children","1":"One child","2plus":"Two or more children"},"program":{"wic":"WIC","ssi":"SSI","snap":"SNAP","tanf":"TANF","housing":"Housing assistance","medicaid":"Medicaid","nonmedical":"Non-medical transfers","total":"All transfers (incl. Medicaid)"},"outcome":{"amount":"Transfer amount, unconditional (share of mean HH income)","cond_amount":"Transfer amount conditional on receipt (share of mean HH income)","receipt_year":"Probability of receiving in any month of the year","receipt_month":"Share of months with receipt"}},"theta":0.37,"mean_household_income_2016_usd":82060,"version":"1.0.0"},"specs":[["income.all.any.wic.amount",0.001,-5.665,-2.356,0.396,0.25,0.467,0.087,"12A"],["income.all.any.ssi.amount",0.037,-3.851,-3.632,0.066,0.206,0.563,0.05,"12A"],["income.all.any.snap.amount",0.024,-2.145,-5.84,0.404,0.12,0.288,0.036,"12A"],["income.all.any.tanf.amount",0.005,-3.98,-7.876,0.506,0.626,1.627,0.183,"12A"],["income.all.any.housing.amount",0.026,-2.498,-7.659,0.36,0.203,0.599,0.055,"12A"],["income.all.any.medicaid.amount",0.167,-1.224,-2.915,0.206,0.101,0.227,0.03,"12A"],["income.all.any.nonmedical.amount",0.093,-1.634,-5.502,0.283,0.113,0.295,0.031,"12A"],["income.all.any.total.amount",0.26,-0.783,-3.496,0.219,0.094,0.218,0.027,"12A"],["income.all.any.wic.cond_amount",0.01,-4.567,-0.241,0.043,0.067,0.138,0.019,"12B"],["income.all.any.ssi.cond_amount",0.114,-2.234,-0.078,0.0,0.199,0.422,0.055,"12B"],["income.all.any.snap.cond_amount",0.038,-2.715,-0.92,0.084,0.058,0.122,0.017,"12B"],["income.all.any.tanf.cond_amount",0.073,-2.743,-0.359,0.02,0.446,0.951,0.124,"12B"],["income.all.any.housing.cond_amount",0.105,-2.154,-0.37,0.022,0.214,0.457,0.06,"12B"],["income.all.any.medicaid.cond_amount",0.24,-1.553,-0.236,-0.004,0.044,0.095,0.012,"12B"],["income.all.any.nonmedical.cond_amount",0.127,-2.037,-1.866,0.039,0.081,0.193,0.021,"12B"],["income.all.any.total.cond_amount",0.325,-1.131,-1.0,0.039,0.047,0.103,0.013,"12B"],["income.all.any.wic.receipt_year",0.096,-0.833,-2.265,0.369,0.188,0.356,0.065,"C15A"],["income.all.any.ssi.receipt_year",0.34,-1.601,-3.306,0.055,0.157,0.42,0.038,"C15A"],["income.all.any.snap.receipt_year",0.666,0.601,-4.488,0.304,0.102,0.239,0.03,"C15A"],["income.all.any.tanf.receipt_year",0.11,-1.037,-6.598,0.361,0.39,1.042,0.11,"C15A"],["income.all.any.housing.receipt_year",0.244,-0.539,-6.684,0.299,0.165,0.474,0.044,"C15A"],["income.all.any.medicaid.receipt_year",0.717,0.371,-2.586,0.212,0.098,0.213,0.029,"C15A"],["income.all.any.nonmedical.receipt_year",0.751,0.466,-3.44,0.246,0.071,0.162,0.021,"C15A"],["income.all.any.total.receipt_year",0.816,0.357,-2.331,0.173,0.076,0.166,0.022,"C15A"],["income.all.any.wic.receipt_month",0.087,-1.029,-2.224,0.379,0.218,0.409,0.076,"C15B"],["income.all.any.ssi.receipt_month",0.327,-1.693,-3.318,0.051,0.158,0.426,0.038,"C15B"],["income.all.any.snap.receipt_month",0.63,0.546,-4.857,0.314,0.12,0.289,0.035,"C15B"],["income.all.any.tanf.receipt_month",0.064,-1.684,-6.054,0.374,0.611,1.538,0.177,"C15B"],["income.all.any.housing.receipt_month",0.244,-0.544,-6.677,0.298,0.165,0.474,0.044,"C15B"],["income.all.any.medicaid.receipt_month",0.698,0.355,-2.718,0.219,0.102,0.223,0.031,"C15B"],["income.all.any.nonmedical.receipt_month",0.728,0.392,-3.592,0.244,0.083,0.189,0.024,"C15B"],["income.all.any.total.receipt_month",0.801,0.364,-2.519,0.186,0.08,0.177,0.024,"C15B"],["income.married.any.nonmedical.amount",0.071,-1.812,-4.259,0.351,0.242,0.536,0.075,"C10"],["income.married.any.total.amount",0.27,-0.949,-2.241,0.186,0.175,0.378,0.052,"C10"],["income.married.any.nonmedical.receipt_year",0.655,0.305,-2.289,0.272,0.122,0.247,0.039,"C10"],["income.married.any.total.receipt_year",0.777,0.148,-1.232,0.14,0.104,0.214,0.031,"C10"],["income.married.any.nonmedical.receipt_month",0.633,0.081,-2.136,0.227,0.124,0.257,0.039,"C10"],["income.married.any.total.receipt_month",0.759,0.131,-1.351,0.142,0.123,0.257,0.037,"C10"],["income.married.any.nonmedical.cond_amount",0.113,-1.809,-2.29,0.152,0.156,0.349,0.045,"C10"],["income.married.any.total.cond_amount",0.356,-1.01,-1.028,0.067,0.084,0.182,0.024,"C10"],["income.single_men.any.nonmedical.amount",0.06,-2.6,-4.937,0.21,0.263,0.705,0.07,"C10"],["income.single_men.any.total.amount",0.179,-1.592,-3.462,0.154,0.207,0.51,0.056,"C10"],["income.single_men.any.nonmedical.receipt_year",0.661,0.004,-3.866,0.187,0.227,0.562,0.062,"C10"],["income.single_men.any.total.receipt_year",0.739,0.126,-3.153,0.153,0.192,0.462,0.053,"C10"],["income.single_men.any.nonmedical.receipt_month",0.637,-0.159,-3.861,0.173,0.246,0.618,0.067,"C10"],["income.single_men.any.total.receipt_month",0.72,0.055,-3.288,0.156,0.196,0.474,0.054,"C10"],["income.single_men.any.nonmedical.cond_amount",0.094,-2.165,-1.855,0.091,0.26,0.59,0.072,"C10"],["income.single_men.any.total.cond_amount",0.248,-1.527,-0.481,0.023,0.154,0.331,0.043,"C10"],["income.single_women.any.nonmedical.amount",0.12,-1.307,-6.078,0.271,0.142,0.398,0.038,"C10"],["income.single_women.any.total.amount",0.313,-0.403,-4.477,0.247,0.098,0.243,0.028,"C10"],["income.single_women.any.nonmedical.receipt_year",0.836,0.788,-4.127,0.274,0.112,0.262,0.033,"C10"],["income.single_women.any.total.receipt_year",0.879,0.618,-2.879,0.206,0.09,0.201,0.026,"C10"],["income.single_women.any.nonmedical.receipt_month",0.815,0.798,-4.467,0.289,0.131,0.311,0.038,"C10"],["income.single_women.any.total.receipt_month",0.866,0.663,-3.149,0.226,0.098,0.22,0.029,"C10"],["income.single_women.any.nonmedical.cond_amount",0.148,-2.139,-1.433,-0.02,0.118,0.285,0.029,"C10"],["income.single_women.any.total.cond_amount",0.361,-1.063,-1.298,0.026,0.07,0.16,0.018,"C10"],["income.all.0.nonmedical.amount",0.054,-3.153,-4.955,0.157,0.277,0.797,0.069,"C11"],["income.all.0.total.amount",0.166,-1.593,-4.733,0.208,0.26,0.69,0.069,"C11"],["income.all.0.nonmedical.receipt_year",0.624,0.071,-5.002,0.239,0.218,0.573,0.059,"C11"],["income.all.0.total.receipt_year",0.692,0.305,-4.442,0.214,0.212,0.542,0.058,"C11"],["income.all.0.nonmedical.receipt_month",0.601,-0.097,-5.183,0.22,0.247,0.676,0.065,"C11"],["income.all.0.total.receipt_month",0.674,0.34,-5.028,0.239,0.212,0.559,0.058,"C11"],["income.all.0.nonmedical.cond_amount",0.091,-2.668,-0.74,0.021,0.315,0.7,0.084,"C11"],["income.all.0.total.cond_amount",0.247,-1.675,-0.405,0.025,0.217,0.469,0.06,"C11"],["income.all.1.nonmedical.amount",0.082,-2.237,-4.968,0.17,0.223,0.623,0.057,"C11"],["income.all.1.total.amount",0.236,-1.53,-2.493,0.04,0.132,0.329,0.033,"C11"],["income.all.1.nonmedical.receipt_year",0.773,0.284,-3.041,0.174,0.194,0.452,0.055,"C11"],["income.all.1.total.receipt_year",0.841,0.125,-1.681,0.088,0.127,0.283,0.035,"C11"],["income.all.1.nonmedical.receipt_month",0.74,0.18,-3.165,0.173,0.201,0.474,0.056,"C11"],["income.all.1.total.receipt_month",0.817,0.113,-1.833,0.099,0.14,0.315,0.039,"C11"],["income.all.1.nonmedical.cond_amount",0.11,-2.48,-1.538,-0.008,0.205,0.489,0.051,"C11"],["income.all.1.total.cond_amount",0.289,-1.655,-0.559,-0.056,0.125,0.284,0.031,"C11"],["income.all.2plus.nonmedical.amount",0.126,-1.526,-4.738,0.2,0.114,0.299,0.03,"C11"],["income.all.2plus.total.amount",0.341,-0.659,-2.747,0.159,0.085,0.194,0.024,"C11"],["income.all.2plus.nonmedical.receipt_year",0.841,0.473,-2.616,0.199,0.066,0.145,0.02,"C11"],["income.all.2plus.total.receipt_year",0.903,0.342,-1.526,0.136,0.075,0.159,0.023,"C11"],["income.all.2plus.nonmedical.receipt_month",0.823,0.425,-2.775,0.197,0.075,0.166,0.022,"C11"],["income.all.2plus.total.receipt_month",0.893,0.347,-1.654,0.144,0.085,0.181,0.025,"C11"],["income.all.2plus.nonmedical.cond_amount",0.153,-1.967,-1.928,-0.002,0.103,0.249,0.026,"C11"],["income.all.2plus.total.cond_amount",0.382,-0.991,-1.124,0.02,0.046,0.102,0.012,"C11"],["income.married.0.nonmedical.amount",0.047,-2.034,-6.981,0.436,0.805,2.093,0.232,"C12"],["income.married.0.total.amount",0.185,-0.593,-6.313,0.356,0.476,1.26,0.133,"C12"],["income.married.0.nonmedical.receipt_year",0.527,0.729,-5.863,0.417,0.622,1.497,0.185,"C12"],["income.married.0.total.receipt_year",0.631,0.419,-4.244,0.199,0.403,1.033,0.108,"C12"],["income.married.0.nonmedical.receipt_month",0.51,0.317,-5.85,0.293,0.503,1.362,0.136,"C12"],["income.married.0.total.receipt_month",0.602,0.612,-5.444,0.234,0.402,1.114,0.105,"C12"],["income.married.0.nonmedical.cond_amount",0.093,-1.326,-3.085,0.427,1.273,2.466,0.434,"C12"],["income.married.0.total.cond_amount",0.307,-0.39,-2.618,0.336,0.741,1.474,0.244,"C12"],["income.married.1.nonmedical.amount",0.076,-3.011,-2.759,0.12,0.696,1.62,0.193,"C12"],["income.married.1.total.amount",0.268,-2.14,-0.608,-0.061,0.337,0.75,0.088,"C12"],["income.married.1.nonmedical.receipt_year",0.718,0.224,-2.176,0.341,0.57,1.09,0.193,"C12"],["income.married.1.total.receipt_year",0.822,-0.353,-0.316,0.026,0.278,0.573,0.081,"C12"],["income.married.1.nonmedical.receipt_month",0.666,0.293,-2.488,0.433,0.64,1.188,0.225,"C12"],["income.married.1.total.receipt_month",0.791,-0.485,-0.246,0.004,0.284,0.59,0.081,"C12"],["income.married.1.nonmedical.cond_amount",0.114,-2.31,-2.313,-0.012,0.514,1.273,0.129,"C12"],["income.married.1.total.cond_amount",0.339,-1.589,-0.454,-0.045,0.256,0.558,0.069,"C12"],["income.married.2plus.nonmedical.amount",0.078,-1.878,-3.682,0.278,0.253,0.568,0.076,"C12"],["income.married.2plus.total.amount",0.3,-0.885,-1.953,0.16,0.164,0.356,0.048,"C12"],["income.married.2plus.nonmedical.receipt_year",0.678,0.117,-1.637,0.179,0.115,0.239,0.035,"C12"],["income.married.2plus.total.receipt_year",0.811,0.162,-0.976,0.128,0.091,0.189,0.028,"C12"],["income.married.2plus.nonmedical.receipt_month",0.664,-0.017,-1.619,0.16,0.128,0.271,0.039,"C12"],["income.married.2plus.total.receipt_month",0.801,0.165,-1.092,0.136,0.114,0.237,0.034,"C12"],["income.married.2plus.nonmedical.cond_amount",0.117,-1.834,-2.166,0.121,0.151,0.347,0.042,"C12"],["income.married.2plus.total.cond_amount",0.374,-0.984,-1.001,0.043,0.093,0.208,0.025,"C12"],["income.single_women.0.nonmedical.amount",0.057,-2.623,-6.473,0.253,0.559,1.678,0.144,"C13"],["income.single_women.0.total.amount",0.177,-1.556,-5.376,0.205,0.353,1.009,0.091,"C13"],["income.single_women.0.nonmedical.receipt_year",0.611,0.281,-5.523,0.273,0.374,0.998,0.103,"C13"],["income.single_women.0.total.receipt_year",0.683,0.509,-4.978,0.254,0.239,0.62,0.066,"C13"],["income.single_women.0.nonmedical.receipt_month",0.582,0.225,-6.104,0.277,0.403,1.132,0.108,"C13"],["income.single_women.0.total.receipt_month",0.66,0.541,-5.575,0.275,0.248,0.664,0.068,"C13"],["income.single_women.0.nonmedical.cond_amount",0.098,-2.606,-1.122,0.02,0.433,1.007,0.11,"C13"],["income.single_women.0.total.cond_amount",0.268,-1.871,-0.343,-0.017,0.305,0.686,0.077,"C13"],["income.single_women.1.nonmedical.amount",0.092,-1.992,-5.777,0.168,0.31,0.958,0.075,"C13"],["income.single_women.1.total.amount",0.241,-1.127,-3.661,0.106,0.171,0.456,0.043,"C13"],["income.single_women.1.nonmedical.receipt_year",0.829,0.366,-3.355,0.14,0.237,0.592,0.063,"C13"],["income.single_women.1.total.receipt_year",0.86,0.323,-2.13,0.119,0.164,0.374,0.045,"C13"],["income.single_women.1.nonmedical.receipt_month",0.808,0.366,-3.725,0.164,0.264,0.668,0.071,"C13"],["income.single_women.1.total.receipt_month",0.846,0.402,-2.477,0.155,0.18,0.41,0.051,"C13"],["income.single_women.1.nonmedical.cond_amount",0.113,-2.538,-1.401,-0.022,0.271,0.661,0.065,"C13"],["income.single_women.1.total.cond_amount",0.286,-1.586,-0.911,-0.051,0.151,0.362,0.036,"C13"],["income.single_women.2plus.nonmedical.amount",0.149,-1.454,-4.643,0.153,0.122,0.331,0.032,"C13"],["income.single_women.2plus.total.amount",0.378,-0.487,-3.231,0.16,0.09,0.213,0.025,"C13"],["income.single_women.2plus.nonmedical.receipt_year",0.914,0.69,-3.1,0.217,0.11,0.245,0.032,"C13"],["income.single_women.2plus.total.receipt_year",0.95,0.479,-1.856,0.148,0.089,0.191,0.026,"C13"],["income.single_women.2plus.nonmedical.receipt_month",0.895,0.699,-3.386,0.228,0.112,0.255,0.033,"C13"],["income.single_women.2plus.total.receipt_month",0.942,0.491,-1.988,0.156,0.091,0.195,0.027,"C13"],["income.single_women.2plus.nonmedical.cond_amount",0.167,-2.17,-1.181,-0.077,0.127,0.303,0.031,"C13"],["income.single_women.2plus.total.cond_amount",0.401,-0.984,-1.221,0.003,0.073,0.166,0.019,"C13"],["income.single_men.0.nonmedical.amount",0.054,-3.61,-3.781,0.057,0.4,1.133,0.095,"C14"],["income.single_men.0.total.amount",0.159,-1.909,-3.996,0.151,0.343,0.898,0.09,"C14"],["income.single_men.0.nonmedical.receipt_year",0.642,-0.257,-4.367,0.159,0.275,0.74,0.071,"C14"],["income.single_men.0.total.receipt_year",0.704,0.097,-4.096,0.172,0.273,0.707,0.073,"C14"],["income.single_men.0.nonmedical.receipt_month",0.62,-0.396,-4.471,0.159,0.342,0.931,0.088,"C14"],["income.single_men.0.total.receipt_month",0.689,0.097,-4.551,0.196,0.298,0.785,0.08,"C14"],["income.single_men.0.nonmedical.cond_amount",0.087,-2.727,-0.428,0.002,0.437,0.955,0.117,"C14"],["income.single_men.0.total.cond_amount",0.23,-1.687,-0.275,0.023,0.273,0.58,0.076,"C14"],["income.single_men.1.nonmedical.amount",0.068,-2.716,-3.948,0.074,0.361,1.016,0.086,"C14"],["income.single_men.1.total.amount",0.21,-1.882,-2.222,-0.033,0.322,0.846,0.074,"C14"],["income.single_men.1.nonmedical.receipt_year",0.706,0.093,-3.201,0.121,0.303,0.761,0.079,"C14"],["income.single_men.1.total.receipt_year",0.819,0.021,-2.022,0.052,0.271,0.65,0.07,"C14"],["income.single_men.1.nonmedical.receipt_month",0.664,-0.136,-3.12,0.078,0.299,0.774,0.075,"C14"],["income.single_men.1.total.receipt_month",0.782,-0.06,-2.014,0.04,0.288,0.696,0.073,"C14"],["income.single_men.1.nonmedical.cond_amount",0.102,-2.174,-1.976,0.076,0.441,1.03,0.117,"C14"],["income.single_men.1.total.cond_amount",0.268,-1.748,-0.446,-0.057,0.223,0.51,0.055,"C14"],["income.single_men.2plus.nonmedical.amount",0.072,-0.922,-6.812,0.557,0.792,1.835,0.245,"C14"],["income.single_men.2plus.total.amount",0.219,-0.94,-2.914,0.227,0.423,0.919,0.127,"C14"],["income.single_men.2plus.nonmedical.receipt_year",0.689,0.514,-3.342,0.275,0.378,0.819,0.115,"C14"],["income.single_men.2plus.total.receipt_year",0.79,0.336,-2.099,0.178,0.285,0.603,0.086,"C14"],["income.single_men.2plus.nonmedical.receipt_month",0.671,0.266,-3.047,0.23,0.407,0.89,0.122,"C14"],["income.single_men.2plus.total.receipt_month",0.774,0.215,-2.049,0.165,0.318,0.675,0.095,"C14"],["income.single_men.2plus.nonmedical.cond_amount",0.107,-1.408,-3.439,0.25,0.518,1.153,0.155,"C14"],["income.single_men.2plus.total.cond_amount",0.283,-1.149,-0.938,0.058,0.285,0.601,0.083,"C14"],["composite.all.any.nonmedical.amount",0.103,-2.288,-4.355,0.047,0.038,0.111,0.008,"13"],["composite.all.any.total.amount",0.228,-1.536,-3.055,0.037,0.033,0.076,0.008,"13"],["composite.all.any.nonmedical.receipt_year",0.748,0.015,-2.829,0.096,0.034,0.07,0.009,"13"],["composite.all.any.total.receipt_year",0.809,0.05,-2.21,0.083,0.025,0.047,0.007,"13"],["composite.all.any.nonmedical.receipt_month",0.706,-0.09,-3.117,0.092,0.038,0.083,0.01,"13"],["composite.all.any.total.receipt_month",0.766,-0.023,-2.455,0.083,0.026,0.051,0.007,"13"],["composite.all.any.nonmedical.cond_amount",0.146,-2.402,-0.696,-0.079,0.051,0.086,0.012,"13"],["composite.all.any.total.cond_amount",0.297,-1.646,-0.285,-0.068,0.039,0.062,0.01,"13"]]}</script>
+<script>
+{
+const RAW = JSON.parse(document.getElementById('data').textContent);
+const M = RAW.meta, L = M.labels;
+const S = {};
+for (const r of RAW.specs) S[r[0]] = {id:r[0], g:r[1], a:r[2], b0:r[3], b1:r[4], sa:r[5], sb0:r[6], sb1:r[7], tab:r[8]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const T = (s, I) => I <= 0 ? s.g : Math.exp(s.a + s.b0 * I) * Math.pow(I, s.b1);
+const dT = (s, I) => T(s, I) * (s.b0 + s.b1 / I);
+const PROG = M.dimensions.program, OUT = M.dimensions.outcome, HH = M.dimensions.household, CH = M.dimensions.children;
+const SHORT = {wic:'WIC',ssi:'SSI',snap:'SNAP',tanf:'TANF',housing:'Housing',medicaid:'Medicaid',nonmedical:'Non-medical',total:'All transfers'};
+const OSHORT = {amount:'Amount', cond_amount:'Amount if receiving', receipt_year:'Receives in year', receipt_month:'Share of months'};
+const HSHORT = {all:'All',married:'Married',single_men:'Single men',single_women:'Single women'};
+const CSHORT = {any:'Any','0':'None','1':'One','2plus':'Two or more'};
+let st = {inp:'income', hh:'all', ch:'any', prog:'total', out:'amount', inc:20000, w:50000, mean:82060, cmp:'household', lang:'python'};
+try { Object.assign(st, JSON.parse(localStorage.getItem('mtt-state') || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem('mtt-state', JSON.stringify(st)); } catch(e) {} };
+const sid = (o = st) => `${o.inp}.${o.hh}.${o.ch}.${o.prog}.${o.out}`;
+const isAmt = o => o === 'amount' || o === 'cond_amount';
+const usd = v => '$' + Math.round(v).toLocaleString('en-US');
+const pct = (v, d = 1) => (100 * v).toFixed(d) + '%';
+const fx = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(3);
+
+function normalize() {
+  if (st.inp === 'composite') { st.hh = 'all'; st.ch = 'any'; }
+  const base = st.inp === 'income' && st.hh === 'all' && st.ch === 'any';
+  if (!base && !['nonmedical','total'].includes(st.prog)) st.prog = 'total';
+  if (!S[sid()]) { st.hh = 'all'; st.ch = 'any'; }
+}
+const opts = (el, vals, lab, cur, ok = () => true) => {
+  el.innerHTML = vals.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}${ok(v) ? '' : ' disabled'}>${esc(lab[v])}</option>`).join('');
+};
+function curI() {
+  const I = st.inc / st.mean;
+  if (st.inp === 'composite') { const W = st.w / st.mean; return (I <= 0 || W <= 0) ? 0 : Math.pow(I, M.theta) * Math.pow(W, 1 - M.theta); }
+  return I;
+}
+
+/* ---------- chart ---------- */
+function niceStep(r) { const p = Math.pow(10, Math.floor(Math.log10(r))); const f = r / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+function chart(svg, series, o) {
+  const W = svg.clientWidth, H = svg.clientHeight; if (!W || !H) return;
+  const narrow = W < 520;
+  const m = {l: 54, r: o.labels ? (narrow ? 92 : 124) : 18, t: 18, b: o.dollarAxis ? 52 : 36};
+  const xmax = o.xmax, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  let ymax = 0;
+  for (const s of series) { ymax = Math.max(ymax, s.spec.g); for (const p of s.pts) if (p[0] >= 0.02) ymax = Math.max(ymax, p[1]); }
+  ymax = ymax * 1.08 || 1;
+  const step = niceStep(ymax / (narrow ? 4 : 6)); ymax = Math.ceil(ymax / step) * step;
+  const X = x => m.l + x / xmax * iw, Y = y => m.t + ih - Math.min(y, ymax * 1.02) / ymax * ih;
+  const yfmt = v => o.amt ? (100 * v).toFixed(step < 0.01 ? 1 : 0) + '%' : (100 * v).toFixed(0) + '%';
+  let h = `<defs><clipPath id="c-${svg.id}"><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}"/></clipPath></defs>`;
+  if (o.fit) h += `<rect x="${X(0)}" y="${m.t}" width="${X(0.5) - X(0)}" height="${ih}" fill="var(--fit)"/>` + `<text x="${X(0.25)}" y="${m.t + 14}" text-anchor="middle">estimation window</text>`;
+  for (let v = 0; v <= ymax + 1e-9; v += step) h += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${yfmt(v)}</text>`;
+  const xs = narrow ? 0.25 : 0.1;
+  for (let v = 0; v <= xmax + 1e-9; v += xs) {
+    h += `<text x="${X(v)}" y="${m.t + ih + 18}" text-anchor="middle">${+v.toFixed(2)}</text>`;
+    if (o.dollarAxis) h += `<text x="${X(v)}" y="${m.t + ih + 36}" text-anchor="middle">${'$' + Math.round(v * st.mean / 1000) + 'k'}</text>`;
+  }
+  h += `<line x1="${m.l}" x2="${m.l + iw}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)"/>`;
+  h += `<text x="${m.l + iw}" y="${m.t + ih + (o.dollarAxis ? 50 : 32)}" text-anchor="end" fill="var(--ink)">${o.xlab}</text>`;
+  const labels = [];
+  const ordered = [...series].sort((a, b) => (a.emph ? 1 : 0) - (b.emph ? 1 : 0));
+  for (const s of ordered) {
+    const col = s.emph ? 'var(--teal)' : 'var(--mute)', w = s.emph ? 3.5 : 1.6, op = s.emph ? 1 : .6;
+    const inW = s.pts.filter(p => p[0] <= 0.5 || !o.fit), outW = s.pts.filter(p => p[0] >= 0.5 && o.fit);
+    const d = a => a.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+    h += `<g clip-path="url(#c-${svg.id})" opacity="${op}"><path d="${d(inW)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    if (outW.length) h += `<path d="${d(outW)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="6 5"/>`;
+    h += `</g><circle cx="${X(0)}" cy="${Y(s.spec.g)}" r="${s.emph ? 6 : 4}" fill="${col}" opacity="${op}" stroke="var(--bg)" stroke-width="2"/>`;
+    if (o.labels) { const last = s.pts[s.pts.length - 1]; labels.push({y: Y(last[1]), t: s.label, id: s.spec.id, emph: s.emph}); }
+  }
+  if (labels.length) {
+    labels.sort((a, b) => a.y - b.y);
+    for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 16) labels[i].y = labels[i - 1].y + 16;
+    const over = labels.length ? labels[labels.length - 1].y - (m.t + ih) : 0;
+    if (over > 0) labels.forEach(l => l.y -= over);
+    for (const l of labels) h += `<text class="lab" data-id="${esc(l.id)}" x="${m.l + iw + 6}" y="${l.y + 4}" style="cursor:pointer;${l.emph ? 'fill:var(--teal);font-weight:600' : 'fill:var(--ink)'}">${esc(l.t)}</text>`;
+  }
+  if (o.marker != null) {
+    const I = Math.min(o.marker, xmax), s = series.find(z => z.emph).spec, y = T(s, o.marker);
+    h += `<line x1="${X(I)}" x2="${X(I)}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--claret)" stroke-dasharray="3 3"/>`;
+    h += `<circle cx="${X(I)}" cy="${Y(y)}" r="7" fill="var(--claret)" stroke="var(--bg)" stroke-width="2"/>`;
+    const right = X(I) < m.l + iw * 0.62;
+    h += `<text x="${X(I) + (right ? 12 : -12)}" y="${Math.max(m.t + 30, Y(y) - 12)}" text-anchor="${right ? 'start' : 'end'}" style="fill:var(--claret);font-weight:600">${o.amt ? usd(y * st.mean) : pct(y)} at ${st.inp === 'composite' ? 'Ĩ' : 'I'} = ${o.marker.toFixed(2)}</text>`;
+  }
+  svg.innerHTML = h;
+  svg._map = {X, m, iw, xmax};
+}
+const curve = (s, xmax) => { const p = []; for (let k = 1; k <= 240; k++) { const I = xmax * k / 240; p.push([I, T(s, I)]); } return p; };
+
+/* ---------- render ---------- */
+function render() {
+  normalize(); save();
+  const s = S[sid()], amt = isAmt(st.out), base = st.inp === 'income' && st.hh === 'all' && st.ch === 'any';
+  document.querySelectorAll('#inp button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.inp));
+  opts($('out'), OUT, OSHORT, st.out);
+  opts($('prog'), PROG, SHORT, st.prog, v => base || ['nonmedical','total'].includes(v));
+  opts($('hh'), HH, HSHORT, st.hh, () => st.inp === 'income');
+  opts($('ch'), CH, CSHORT, st.ch, () => st.inp === 'income');
+  $('inc').max = Math.round(st.mean * 1.0 / 250) * 250; $('inc').value = st.inc; $('incv').textContent = usd(st.inc);
+  $('wl').value = st.w; $('wv').textContent = usd(st.w); $('wbox').hidden = st.inp !== 'composite';
+  $('mean').value = st.mean;
+  const I = curI();
+  const who = `${HSHORT[st.hh] === 'All' ? 'all households' : HSHORT[st.hh].toLowerCase()}${st.ch === 'any' ? '' : ', ' + CSHORT[st.ch].toLowerCase() + (st.ch === '1' ? ' child' : st.ch === '0' ? ' children' : ' children')}`;
+  $('headline').textContent = amt
+    ? `${SHORT[st.prog]}: ${usd(s.g * st.mean)} at zero income, ${usd(T(s, I) * st.mean)} at ${usd(st.inc)}`
+    : `${SHORT[st.prog]}: ${pct(s.g, 0)} receive at zero income, ${pct(T(s, I), 0)} at ${usd(st.inc)}`;
+  $('formula').innerHTML = `${esc(OSHORT[st.out])}, ${esc(who)}${st.inp === 'composite' ? ', income–wealth composite' : ''}. <code>T(I) = e<sup>${fx(s.a)}</sup> e<sup>${fx(s.b0)}·I</sup> I<sup>${fx(s.b1)}</sup></code>, <code>T(0) = ${s.g.toFixed(3)}</code>`;
+  $('figcap').textContent = (amt ? 'Vertical axis: transfers as a share of mean household income. ' : 'Vertical axis: probability. ') + 'Horizontal axis: ' + (st.inp === 'composite' ? 'income–wealth composite Ĩ' : 'household income relative to the mean') + `, with dollars at a mean of ${usd(st.mean)}.` + (st.inp === 'income' ? ' Drag or click on the chart to move the household marker.' : ' Move the income and net-worth sliders to place the household.');
+  chart($('main'), [{spec: s, pts: curve(s, 1), emph: true}], {xmax: 1, amt, fit: st.inp === 'income', dollarAxis: st.inp === 'income', marker: I, xlab: st.inp === 'composite' ? 'Ĩ' : 'I = income / mean income'});
+  // stats
+  const d5 = 5000 / st.mean, lost5 = s.g - T(s, d5);
+  const slope = I > 0 ? dT(s, I) : null;
+  const cards = amt ? [
+    ['At this household', usd(T(s, I) * st.mean), `${pct(T(s, I))} of mean income per year`],
+    ['At zero income (γ)', usd(s.g * st.mean), `${pct(s.g)} of mean income`],
+    ['Lost on the first $5,000' + (st.inp === 'composite' ? ' of Ĩ·Ī' : ''), usd(lost5 * st.mean), `average implicit tax rate ${pct(lost5 * st.mean / 5000, 0)}`],
+    ['Withdrawal rate here', slope == null ? '—' : Math.round(-slope * 100) + '¢', slope == null ? 'defined for income above zero' : 'less per extra dollar earned (−dT/dI)'],
+  ] : [
+    ['At this household', pct(T(s, I)), 'probability'],
+    ['At zero income (γ)', pct(s.g), 'probability'],
+    ['Change over first $5,000' + (st.inp === 'composite' ? ' of Ĩ·Ī' : ''), (lost5 >= 0 ? '−' : '+') + (100 * Math.abs(lost5)).toFixed(1) + ' pp', 'from γ to T($5,000)'],
+    ['Slope here', slope == null ? '—' : (slope * 1000 / st.mean * 100).toFixed(2) + ' pp', slope == null ? 'defined for income above zero' : 'per extra $1,000 of income'],
+  ];
+  $('stats').innerHTML = cards.map(c => `<div class="stat"><span class="k">${esc(c[0])}</span><b>${esc(c[1])}</b><span>${esc(c[2])}</span></div>`).join('');
+  // penalty
+  const ds = [1000, 5000, 10000, 20000, 40000];
+  const rows = ds.map(d => { const v = s.g - T(s, d / st.mean); return {d, v}; });
+  const vmax = Math.max(...rows.map(r => Math.abs(r.v)), 1e-9);
+  $('penh').textContent = amt ? 'What a household loses as it starts to earn' : 'How receipt falls as income rises from zero';
+  $('pen').innerHTML = `<span class="h">${st.inp === 'composite' ? 'Composite (Ĩ·Ī) rises to' : 'Income rises to'}</span><span class="h"></span><span class="h n">${amt ? 'Lost' : 'Change'}</span><span class="h n">${amt ? 'Avg. tax rate' : ''}</span>` +
+    rows.map(r => `<span class="n">${usd(r.d)}</span><div><div class="bar" style="width:${(100 * Math.abs(r.v) / vmax).toFixed(1)}%"></div></div><span class="n">${amt ? usd(r.v * st.mean) : (r.v >= 0 ? '−' : '+') + (100 * Math.abs(r.v)).toFixed(1) + ' pp'}</span><span class="n">${amt ? pct(r.v * st.mean / r.d, 0) : ''}</span>`).join('');
+  const peak = (s.b0 < 0 && s.b1 > 0) ? -s.b1 / s.b0 : null;
+  $('ptab').innerHTML = `<thead><tr><th>Parameter</th><th>Estimate</th><th>S.E.</th></tr></thead><tbody>
+   <tr><td>γ</td><td>${s.g.toFixed(3)}</td><td></td></tr><tr><td>α</td><td>${fx(s.a)}</td><td>${s.sa.toFixed(3)}</td></tr>
+   <tr><td>β₀</td><td>${fx(s.b0)}</td><td>${s.sb0.toFixed(3)}</td></tr><tr><td>β₁</td><td>${fx(s.b1)}</td><td>${s.sb1.toFixed(3)}</td></tr>
+   <tr><td>Peak at I</td><td>${peak == null ? '—' : peak.toFixed(3)}</td><td></td></tr></tbody>`;
+  $('psrc').textContent = `Source: Table ${s.tab}. Id: ${s.id}`;
+  renderCompare(); renderCode();
+  document.querySelectorAll('#all tbody tr').forEach(tr => tr.style.fontWeight = tr.dataset.id === s.id ? '700' : '');
+}
+
+function renderCompare() {
+  const base = st.inp === 'income' && st.hh === 'all' && st.ch === 'any';
+  const modes = st.inp === 'composite' ? [['program','Non-medical vs all']] : [['household','By household'], ['children','By children'], ['program', base ? 'By program' : 'Non-medical vs all'], ['outcome','By outcome']];
+  if (!modes.find(m => m[0] === st.cmp)) st.cmp = modes[0][0];
+  $('cmpmode').innerHTML = modes.map(m => `<button role="tab" data-v="${m[0]}" aria-selected="${m[0] === st.cmp}">${m[1]}</button>`).join('');
+  let ids = [];
+  if (st.cmp === 'household') ids = HH.map(h => ({...st, hh: h})).map(o => [sid(o), HSHORT[o.hh]]);
+  if (st.cmp === 'children') ids = CH.map(c => ({...st, ch: c})).map(o => [sid(o), CSHORT[o.ch] + (o.ch === 'any' ? '' : o.ch === '1' ? ' child' : ' children')]);
+  if (st.cmp === 'program') ids = (base ? PROG : ['nonmedical','total']).map(p => ({...st, prog: p})).map(o => [sid(o), SHORT[o.prog]]);
+  if (st.cmp === 'outcome') ids = OUT.map(x => ({...st, out: x})).filter(o => isAmt(o.out) === isAmt(st.out)).map(o => [sid(o), OSHORT[o.out]]);
+  ids = ids.filter(([i]) => S[i]);
+  const cur = sid();
+  const what = {household: 'household types', children: 'number of children', program: 'programs', outcome: 'outcomes'}[st.cmp];
+  $('cmph').textContent = `${OSHORT[st.out]} across ${what}`;
+  chart($('cmp'), ids.map(([i, lab]) => ({spec: S[i], pts: curve(S[i], 1), emph: i === cur, label: lab})), {xmax: 1, amt: isAmt(st.out), fit: st.inp === 'income', labels: true, xlab: st.inp === 'composite' ? 'Ĩ' : 'I = income / mean income'});
+}
+
+const pipLine = () => { const h = location.hostname, seg = location.pathname.split('/').filter(Boolean)[0];
+  return h.endsWith('.github.io') && seg ? `# pip install "git+https://github.com/${h.split('.')[0]}/${seg}"` : '# pip install mttransfers  (from the GitHub repository)'; };
+const LANGS = ['python', 'rest', 'static', 'stata', 'matlab', 'julia', 'r'];
+const LNAME = {python: 'Python', rest: 'REST (curl)', static: 'Static JSON', stata: 'Stata', matlab: 'MATLAB', julia: 'Julia', r: 'R'};
+function renderCode() {
+  const s = S[sid()], g = s.g, a = s.a, b0 = s.b0, b1 = s.b1, id = s.id;
+  $('curid').textContent = id;
+  const url = p => { try { return new URL(p, location.href).href; } catch(e) { return p; } };
+  const C = {
+    python: `${pipLine()}\nimport mttransfers as mt\n\nf = mt.get("${id}")\nf(0.25)                  # T at a quarter of mean income\nf.marginal(0.25)         # dT/dI\n${isAmt(s.id.split('.')[4]) ? 'f.dollars(20_000)        # $ at $20,000 income (mean $82,060)\nf.penalty_dollars(5_000) # transfers lost from $0 to $5,000' : '# receipt outcomes return probabilities'}`,
+    rest: `curl "https://YOUR-HOST/v1/evaluate?spec=${id}&income=0&income=20000&units=dollars"\n\ncurl -X POST https://YOUR-HOST/v1/evaluate \\\n  -H "Content-Type: application/json" \\\n  -d '{"spec": "${id}", "income": [0, 0.1, 0.25, 0.5]}'`,
+    static: `// parameters for this specification, plus T on I = 0, 0.01, ..., 2\nconst r = await fetch("${url('api/v1/specs/' + id + '.json')}");\nconst spec = await r.json();   // {gamma, alpha, beta0, beta1, se, grid: {I, T}}\n\n// whole catalogue\n// ${url('api/v1/parameters.json')}\n// ${url('api/v1/parameters.csv')}`,
+    stata: `* ${id}\n* I = household income / mean household income\ngen double T = cond(I == 0, ${g}, exp(${a} + (${b0})*I) * I^(${b1}))`,
+    matlab: `% ${id}\ng = ${g}; a = ${a}; b0 = ${b0}; b1 = ${b1};\nT = @(I) (I==0).*g + (I>0).*exp(a + b0.*I).*max(I,eps).^b1;\nT(0.25)`,
+    julia: `# ${id}\nconst g, a, b0, b1 = ${g}, ${a}, ${b0}, ${b1}\nT(I) = I == 0 ? g : exp(a + b0*I) * I^b1\nT(0.25)`,
+    r: `# ${id}\ng <- ${g}; a <- ${a}; b0 <- ${b0}; b1 <- ${b1}\nT <- function(I) ifelse(I == 0, g, exp(a + b0 * I) * pmax(I, 1e-12)^b1)\nT(c(0, 0.1, 0.25))`,
+  };
+  $('langs').innerHTML = LANGS.map(l => `<button role="tab" data-v="${l}" aria-selected="${l === st.lang}">${LNAME[l]}</button>`).join('');
+  $('code').textContent = C[st.lang];
+  $('static').innerHTML = [
+    ['api/v1/parameters.json', 'Every specification with γ, α, β₀, β₁, standard errors, fit window and source table'],
+    ['api/v1/parameters.csv', 'The same catalogue as a flat CSV'],
+    ['api/v1/index.json', 'Specification ids and dimension labels'],
+    ['api/v1/specs/' + id + '.json', 'One specification (id pattern input.household.children.program.outcome) with T evaluated on I = 0 to 2'],
+  ].map(([p, t]) => `<tr><td><a href="${esc(p)}" target="_blank" rel="noopener"><code>${esc(p)}</code></a></td><td>${esc(t)}</td></tr>`).join('');
+}
+
+function renderTable() {
+  const q = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), qo = $('qo').value;
+  const rows = RAW.specs.map(r => S[r[0]]).filter(s => {
+    const p = s.id.split('.'), txt = (s.id + ' ' + HSHORT[p[1]] + ' ' + SHORT[p[3]] + ' ' + OSHORT[p[4]]).toLowerCase().replace(/_/g, ' ');
+    return (!qo || p[4] === qo) && q.every(w => txt.includes(w));
+  });
+  $('all').tBodies[0].innerHTML = rows.map(s => `<tr data-id="${esc(s.id)}"><td><code>${esc(s.id)}</code></td><td>${s.g.toFixed(3)}</td><td>${fx(s.a)} <span class="se">(${s.sa.toFixed(3)})</span></td><td>${fx(s.b0)} <span class="se">(${s.sb0.toFixed(3)})</span></td><td>${fx(s.b1)} <span class="se">(${s.sb1.toFixed(3)})</span></td><td>${esc(s.tab)}</td></tr>`).join('');
+  $('count').textContent = `${rows.length} of ${RAW.specs.length} specifications. Click a row to load it in the explorer.`;
+}
+const pick = id => { const p = id.split('.'); Object.assign(st, {inp: p[0], hh: p[1], ch: p[2], prog: p[3], out: p[4]}); render(); };
+
+/* ---------- events ---------- */
+document.querySelectorAll('#inp button').forEach(b => b.addEventListener('click', () => { st.inp = b.dataset.v; render(); }));
+for (const k of ['out','prog','hh','ch']) $(k).addEventListener('change', e => { st[k] = e.target.value; render(); });
+$('inc').addEventListener('input', e => { st.inc = +e.target.value; render(); });
+$('wl').addEventListener('input', e => { st.w = +e.target.value; render(); });
+$('mean').addEventListener('change', e => { const v = +e.target.value; if (v >= 1000) st.mean = v; if (st.inc > st.mean) st.inc = Math.round(st.mean / 2); render(); });
+$('cmpmode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.cmp = b.dataset.v; render(); } });
+$('cmp').addEventListener('click', e => { const t = e.target.closest('.lab'); if (t) { pick(t.dataset.id); $('explorer').scrollIntoView(); } });
+$('langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { st.lang = b.dataset.v; renderCode(); save(); } });
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch(e) { $('copy').textContent = 'Select and copy'; } setTimeout(() => $('copy').textContent = 'Copy', 1600); });
+$('q').addEventListener('input', renderTable); $('qo').addEventListener('change', renderTable);
+$('all').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) { pick(tr.dataset.id); $('explorer').scrollIntoView(); } });
+const mainSvg = $('main'); let drag = false;
+const setFromX = e => { const mp = mainSvg._map; if (!mp || st.inp !== 'income') return; const r = mainSvg.getBoundingClientRect(); const I = Math.max(0, Math.min(1, (e.clientX - r.left - mp.m.l) / mp.iw * mp.xmax)); st.inc = Math.round(I * st.mean / 250) * 250; render(); };
+mainSvg.addEventListener('pointerdown', e => { drag = true; mainSvg.setPointerCapture(e.pointerId); setFromX(e); });
+mainSvg.addEventListener('pointermove', e => { if (drag) setFromX(e); });
+mainSvg.addEventListener('pointerup', () => drag = false);
+opts($('qo'), [''].concat(OUT), Object.assign({'': 'All outcomes'}, OSHORT), '');
+const ro = new ResizeObserver(() => { render(); }); ro.observe($('mainfig'));
+renderTable(); render();
+}
+</script>
+</body>
+</html>
